@@ -3,7 +3,7 @@
   "name": "kr.co.webinstudio/x402-intelligence-gateway",
   "title": "Webin Studio x402 Intelligence MCP Gateway",
   "description": "Free previews + x402 Base USDC agent utilities, AI/MCP CVEs, SaaS pricing & Korea KRX intel.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "websiteUrl": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "remotes": [
     {
