@@ -1,10 +1,10 @@
-# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.1.0`)
+# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.2.0`)
 
 [![webinstudio-plugins/webin-x402-mcp-gateway MCP server](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway/badges/score.svg)](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway)
 
-Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive Developer Playground on `GET /`** (for browser visitors; JSON preserved for API/agent clients and `/?format=json`), **6 zero-friction free live previews**, **6 pay-per-call Base Mainnet USDC (`x402 v2`, `eip155:8453`) micro-APIs ($0.005–$0.04/call)**, and **7 MCP tools**.
+Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive Developer Playground on `GET /`** (for browser visitors; JSON preserved for API/agent clients and `/?format=json`), **8 zero-friction free live previews**, **8 pay-per-call Base Mainnet USDC (`x402 v2`, `eip155:8453`) micro-APIs ($0.005–$0.04/call)**, and **9 MCP tools**.
 
-- **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (browse all 7 tools, inspect quality score, or test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
+- **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (browse all 9 tools, inspect quality score, or test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
 - **Glama Remote Connector:** [glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway](https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway)
 - **Live Production Gateway & Playground:** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev`
 - **MCP Endpoint (Streamable HTTP):** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp`
@@ -17,22 +17,28 @@ Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable
 ## Try Live for Free (No Wallet or API Key Required)
 
 ```bash
-# 1. Free capped live preview — Clean agent-ready Markdown (600 chars)
+# 1. Free deterministic preview — Prompt Injection, Unicode Tag Block decoder & secret-masking firewall (<3ms)
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prompt-injection-scan
+
+# 2. Free live preview — GitHub Repo Due Diligence & health/security signals
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/github-repo-intel
+
+# 3. Free capped live preview — Clean agent-ready Markdown (600 chars)
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/url-to-markdown
 
-# 2. Free capped live preview — example.com DNS/SPF/DMARC/HTTPS security audit
+# 4. Free capped live preview — example.com DNS/SPF/DMARC/HTTPS security audit
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/domain-security-audit
 
-# 3. Free capped live preview — lodash@4.17.20 OSV.dev CVE & safe version brief
+# 5. Free capped live preview — lodash@4.17.20 OSV.dev CVE & safe version brief
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/package-risk-brief
 
-# 4. Free capped live preview — Top 3 live AI models + 2 OSV CVEs
+# 6. Free capped live preview — Top 3 live AI models + 2 OSV CVEs
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ai-mcp-intel
 
-# 5. Free capped live preview — Samsung (005930) snapshot + KOSPI close
+# 7. Free capped live preview — Samsung (005930) snapshot + KOSPI close
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr-corporate-signals
 
-# 6. Free capped live preview — GitHub pricing tiers
+# 8. Free capped live preview — GitHub pricing tiers
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/saas-pricing
 ```
 
@@ -53,14 +59,18 @@ Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the fr
 
 | Tool / Endpoint | Price (USDC) | Atomic Units (6 dec) | Description |
 | :--- | :---: | :---: | :--- |
+| `GET /v1/preview/prompt-injection-scan` | Free | `0` | Deterministic `<3ms` firewall preview on built-in trojan `AGENTS.md` sample or first 500 chars of `?text=` |
+| `GET /v1/preview/github-repo-intel` | Free | `0` | Live preview: `webinstudio-plugins/webin-x402-mcp-gateway` due diligence (or summary metadata for `?repo=owner/repo`) |
 | `GET /v1/preview/url-to-markdown` | Free | `0` | Live capped preview: clean agent-ready Markdown (600 chars, `Cache-Control: max-age=300`) |
 | `GET /v1/preview/domain-security-audit` | Free | `0` | Live capped preview: `example.com` DNS/SPF/DMARC/HTTPS 0–100 security score |
 | `GET /v1/preview/package-risk-brief` | Free | `0` | Live capped preview: `lodash@4.17.20` OSV.dev CVEs (max 2) & safe fixed version |
 | `GET /v1/preview/ai-mcp-intel` | Free | `0` | Live capped preview: top 3 AI models + 2 OSV CVEs |
 | `GET /v1/preview/kr-corporate-signals` | Free | `0` | Live capped preview: Samsung `005930` snapshot + KOSPI close |
 | `GET /v1/preview/saas-pricing` | Free | `0` | Live capped preview: GitHub pricing tiers |
-| MCP tool `webin_free_sample` (`POST /mcp`) | Free | `0` | Read-only live sample from any of the 6 datasets with zero payment required |
+| MCP tool `webin_free_sample` (`POST /mcp`) | Free | `0` | Read-only live sample from any of the 8 datasets with zero payment required |
+| `prompt_injection_unicode_firewall` (`POST/GET /v1/prompt-injection-scan`) | `$0.005` | `5000` | `<3ms` edge-CPU firewall (up to 200 KB POST / 8 KB GET): BiDi, zero-width & Unicode Tag Block ASCII decoder, prompt overrides, shell exfil, masked secrets & sandbox bypass flags |
 | `url_to_clean_markdown` (`POST/GET /v1/url-to-markdown`) | `$0.005` | `5000` | Strict SSRF-guarded URL to clean Markdown, metadata, token count & top links |
+| `github_repo_due_diligence` (`POST/GET /v1/github-repo-intel`) | `$0.01` | `10000` | Strict `owner/repo` live GitHub metadata, latest release, 30d activity health signals & security notes (~1.5 KB JSON) |
 | `domain_dns_email_security_audit` (`POST/GET /v1/domain-security-audit`) | `$0.01` | `10000` | Cloudflare DoH DNS, SPF/DMARC, email provider detection, HTTPS headers, 0–100 score & copy-paste fixes |
 | `package_osv_risk_brief` (`POST/GET /v1/package-risk-brief`) | `$0.01` | `10000` | Live OSV.dev CVE audit, npm/PyPI registry metadata, deprecation signals & minimum safe fixed version |
 | `ai_model_mcp_security_intel` (`POST/GET /v1/ai-mcp-intel`) | `$0.02` | `20000` | Full 450+ live AI model prices/context, MCP Registry, HF trending & OSV.dev CVEs |
