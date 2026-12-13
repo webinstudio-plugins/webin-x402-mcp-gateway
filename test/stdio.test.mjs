@@ -7,7 +7,19 @@ import { spawn } from 'node:child_process';
 
 const root = path.resolve(import.meta.dirname, '..');
 
-const NEW_10_ROUTES = [
+const NEW_9_V250_ROUTES = [
+  { route: '/v1/token-risk-verdict', price: '0.005000' },
+  { route: '/v1/email-verify', price: '0.002000' },
+  { route: '/v1/evm-wallet-gas-intel', price: '0.002000' },
+  { route: '/v1/crypto-funding-pulse', price: '0.003000' },
+  { route: '/v1/crypto-news-digest', price: '0.001000' },
+  { route: '/v1/weather-alerts', price: '0.002000' },
+  { route: '/v1/fx-stablecoin-rates', price: '0.002000' },
+  { route: '/v1/domain-whois-rdap', price: '0.005000' },
+  { route: '/v1/sec-ofac-compliance', price: '0.005000' },
+];
+
+const V240_ROUTES = [
   '/v1/pii-secret-redact',
   '/v1/sql-safety-lint',
   '/v1/cron-schedule-explain',
@@ -20,32 +32,50 @@ const NEW_10_ROUTES = [
   '/v1/mcp-config-audit',
 ];
 
-test('package.json defines v2.4.0, start script, stdio bin entrypoint & zero runtime dependencies', () => {
+test('package.json defines v2.5.0, start script, stdio bin entrypoint & zero runtime dependencies', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '2.4.0');
+  assert.equal(pkg.version, '2.5.0');
   assert.equal(pkg.scripts.start, 'node bin/mcp-stdio.mjs');
   assert.equal(pkg.bin['webin-x402-mcp-gateway'], 'bin/mcp-stdio.mjs');
   assert.equal(Object.keys(pkg.dependencies || {}).length, 0);
   assert.ok(fs.existsSync(path.join(root, 'bin/mcp-stdio.mjs')));
 });
 
-test('server.json, openapi.json & README.md advertise v2.4.0 with 20 paid endpoints, 20 previews & 15 Grade-A MCP tools', () => {
+test('server.json, openapi.json & README.md advertise v2.5.0 with 29 paid endpoints, canonical x-payment-info, 29 previews & 17 Grade-A MCP tools', () => {
   const serverJson = JSON.parse(fs.readFileSync(path.join(root, 'server.json'), 'utf8'));
   const openApi = JSON.parse(fs.readFileSync(path.join(root, 'openapi.json'), 'utf8'));
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 
-  assert.equal(serverJson.version, '2.4.0');
+  assert.equal(serverJson.version, '2.5.0');
   assert.ok(serverJson.name.includes('x402-intelligence-gateway'));
   assert.ok(serverJson.description.length <= 100);
 
-  assert.equal(openApi.info.version, '2.4.0');
+  assert.equal(openApi.info.version, '2.5.0');
+  assert.ok(typeof openApi.info['x-guidance'] === 'string' && openApi.info['x-guidance'].length > 80);
   assert.ok(openApi.openapi.startsWith('3.'));
-  assert.equal(Object.keys(openApi.paths || {}).length, 47);
-  for (const route of NEW_10_ROUTES) {
-    assert.ok(openApi.paths[route]?.post, `openapi.json missing POST ${route}`);
-    assert.ok(openApi.paths[route]?.get, `openapi.json missing GET ${route}`);
+  assert.equal(Object.keys(openApi.paths || {}).length, 68);
+
+  // Verify re-priced sweet spots & canonical x-payment-info
+  assert.equal(openApi.paths['/v1/url-to-markdown'].post['x-payment-info'].price.amount, '0.002000');
+  assert.equal(openApi.paths['/v1/domain-security-audit'].post['x-payment-info'].price.amount, '0.005000');
+  assert.deepEqual(openApi.paths['/.well-known/x402'].get.security, []);
+
+  for (const { route, price } of NEW_9_V250_ROUTES) {
+    for (const m of ['post', 'get']) {
+      const op = openApi.paths[route]?.[m];
+      assert.ok(op, `openapi.json missing ${m.toUpperCase()} ${route}`);
+      assert.deepEqual(op['x-payment-info'], {
+        price: { mode: 'fixed', currency: 'USD', amount: price },
+        protocols: [{ x402: {} }],
+      });
+    }
     const previewRoute = route.replace('/v1/', '/v1/preview/');
     assert.ok(openApi.paths[previewRoute]?.get, `openapi.json missing GET ${previewRoute}`);
+    assert.deepEqual(openApi.paths[previewRoute].get.security, []);
+  }
+  for (const route of V240_ROUTES) {
+    assert.ok(openApi.paths[route]?.post?.['x-payment-info'], `openapi.json missing x-payment-info on POST ${route}`);
+    assert.ok(openApi.paths[route]?.get?.['x-payment-info'], `openapi.json missing x-payment-info on GET ${route}`);
   }
   assert.equal(
     Object.keys(openApi.paths['/v1/ai-mcp-intel'].post.requestBody.content['application/json'].schema.properties).length,
@@ -56,8 +86,8 @@ test('server.json, openapi.json & README.md advertise v2.4.0 with 20 paid endpoi
     4
   );
 
-  assert.ok(readme.includes('v2.4.0'));
-  for (const route of NEW_10_ROUTES) {
+  assert.ok(readme.includes('v2.5.0'));
+  for (const { route } of NEW_9_V250_ROUTES) {
     assert.ok(readme.includes(route), `README.md missing ${route}`);
   }
   assert.ok(
@@ -81,7 +111,7 @@ test('stdio bridge returns JSON-RPC -32700 parse error for malformed input', asy
   assert.equal(msg.error.code, -32700);
 });
 
-test('stdio bridge sends v2.4.0 User-Agent and proxies tools/call cleanly to WEBIN_MCP_URL', async () => {
+test('stdio bridge sends v2.5.0 User-Agent and proxies tools/call cleanly to WEBIN_MCP_URL', async () => {
   let receivedUa = '';
   let receivedMethod = '';
   const server = http.createServer((req, res) => {
@@ -115,7 +145,7 @@ test('stdio bridge sends v2.4.0 User-Agent and proxies tools/call cleanly to WEB
     child.stdin.end();
     await new Promise((resolve) => child.on('close', resolve));
     const msg = JSON.parse(out.trim());
-    assert.equal(receivedUa, 'webin-x402-mcp-stdio/2.4.0');
+    assert.equal(receivedUa, 'webin-x402-mcp-stdio/2.5.0');
     assert.equal(receivedMethod, 'tools/call');
     assert.equal(msg.id, 99);
     assert.equal(msg.result.ok, true);
@@ -125,7 +155,7 @@ test('stdio bridge sends v2.4.0 User-Agent and proxies tools/call cleanly to WEB
   }
 });
 
-test('stdio bridge initializes with v2.4.0 instructions and lists all 15 Grade-A MCP tools (1-4 params, readOnlyHint, idempotentHint)', async () => {
+test('stdio bridge initializes with v2.5.0 instructions and lists all 17 Grade-A MCP tools (1-4 params, readOnlyHint, idempotentHint)', async () => {
   const child = spawn(process.execPath, [path.join(root, 'bin/mcp-stdio.mjs')], {
     stdio: ['pipe', 'pipe', 'pipe'],
   });
@@ -146,11 +176,11 @@ test('stdio bridge initializes with v2.4.0 instructions and lists all 15 Grade-A
   const listResp = lines.find((m) => m.id === 2);
 
   assert.ok(initResp?.result?.serverInfo?.name);
-  assert.equal(initResp?.result?.serverInfo?.version, '2.4.0');
+  assert.equal(initResp?.result?.serverInfo?.version, '2.5.0');
   assert.ok(typeof initResp?.result?.instructions === 'string' && initResp.result.instructions.length > 100);
 
   const tools = listResp?.result?.tools || [];
-  assert.equal(tools.length, 15, 'Expected exact optimal Glama 15 Grade-A MCP tools');
+  assert.equal(tools.length, 17, 'Expected 17 Grade-A MCP tools (15 existing + 2 new routed tools)');
 
   const names = tools.map((t) => t.name);
   for (const name of names) {
@@ -161,6 +191,8 @@ test('stdio bridge initializes with v2.4.0 instructions and lists all 15 Grade-A
   assert.ok(names.includes('pii_secret_redactor'));
   assert.ok(names.includes('sql_and_jwt_security_guard'));
   assert.ok(names.includes('mcp_and_regex_security_audit'));
+  assert.ok(names.includes('realtime_market_onchain_intel'));
+  assert.ok(names.includes('live_web_verify_and_lookup'));
 
   for (const tool of tools) {
     assert.equal(tool.annotations?.readOnlyHint, true, `readOnlyHint missing on ${tool.name}`);
@@ -172,5 +204,5 @@ test('stdio bridge initializes with v2.4.0 instructions and lists all 15 Grade-A
   }
 
   const sampleTool = tools.find((t) => t.name === 'webin_free_sample');
-  assert.equal(sampleTool.inputSchema.properties.dataset.enum.length, 20);
+  assert.equal(sampleTool.inputSchema.properties.dataset.enum.length, 29);
 });
