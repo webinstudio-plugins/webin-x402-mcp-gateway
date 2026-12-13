@@ -1,14 +1,9 @@
-# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.0.0`)
+# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.1.0`)
 
-[![webinstudio-plugins/webin-x402-mcp-gateway MCP server](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway/badges/score.svg)](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway)
+Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP) & REST API Gateway** with an **Interactive Developer Playground on `GET /`** (for browser visitors; JSON preserved for API/agent clients and `/?format=json`), **6 zero-friction free live previews**, **6 pay-per-call Base Mainnet USDC (`x402 v2`, `eip155:8453`) micro-APIs ($0.005–$0.04/call)**, and **7 MCP tools**.
 
-Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with **6 zero-friction free live previews**, **6 pay-per-call Base Mainnet USDC (`x402 v2`, `eip155:8453`) micro-APIs ($0.005–$0.04/call)**, and **7 MCP tools**.
-
-- **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (browse all 7 tools, inspect quality score, or test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
-- **Glama Remote Connector:** [glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway](https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway)
 - **Live Production Gateway:** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev`
 - **MCP Endpoint (Streamable HTTP):** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp`
-- **Local Stdio Bridge:** `node bin/mcp-stdio.mjs` (zero dependencies, Node 20+; Docker image included)
 - **Product Catalog / Docs:** `https://webinstudio-plugins.github.io/webin-studio-products/`
 - **Provider:** Webin Studio (`웹인스튜디오`, `145-65-00656`, `support@webinstudio.co.kr`)
 - **Facilitator:** PayAI (`https://facilitator.payai.network`, `verify -> execute -> settle`)
