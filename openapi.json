@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Webin Studio x402 Paid MCP & Intelligence API",
-    "version": "1.1.0",
-    "summary": "AI-agent native B2B intelligence endpoints with free live previews and x402 v2 (USDC on Base, eip155:8453) MCP Streamable HTTP.",
-    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides structured live extraction across global SaaS pricing & changelogs, South Korean KRX corporate filings & 4-year financials, and 450+ live AI model token prices + Official MCP Registry + OSV.dev CVE audits. Discovery endpoints, GET /v1/preview/* live samples, and MCP tool webin_free_sample are free; full uncapped tool executions require x402 v2 micropayments in USDC on Base Mainnet (eip155:8453).",
+    "version": "2.0.0",
+    "summary": "AI-agent native B2B intelligence & high-frequency micro-utility endpoints with 6 free live previews and x402 v2 (USDC on Base, eip155:8453) MCP Streamable HTTP.",
+    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 6 paid x402 v2 tools ($0.005-$0.04 Base Mainnet USDC) and 6 free live preview endpoints: SSRF-guarded URL-to-Clean-Markdown ($0.005), Domain DNS/Email/Web Security Audit ($0.01), Package OSV.dev Risk Brief ($0.01), 450+ AI Model Prices + MCP Registry + OSV CVEs ($0.02), SaaS Pricing & Changelog Drift ($0.03), and Bilingual Korea KRX Corporate Signals ($0.04). Discovery endpoints, GET /v1/preview/* live samples, and MCP tool webin_free_sample are free.",
     "contact": {
       "name": "Webin Studio Support",
       "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
@@ -164,12 +164,66 @@
         }
       }
     },
+    "/v1/preview/url-to-markdown": {
+      "get": {
+        "tags": ["Free Live Previews"],
+        "operationId": "previewUrlToMarkdown",
+        "summary": "FREE capped live sample: clean agent-ready Markdown (600 chars) + x402 upgrade block",
+        "description": "Zero-friction live preview (no payment or API key required). Cached for 300s with X-Webin-Preview: true.",
+        "responses": {
+          "200": {
+            "description": "Capped live Markdown preview JSON payload with upgrade instructions",
+            "headers": {
+              "X-Webin-Preview": { "description": "Always 'true' for free capped preview responses", "schema": { "type": "string", "enum": ["true"] } },
+              "Cache-Control": { "description": "public, max-age=300", "schema": { "type": "string" } }
+            },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/v1/preview/domain-security-audit": {
+      "get": {
+        "tags": ["Free Live Previews"],
+        "operationId": "previewDomainSecurityAudit",
+        "summary": "FREE capped live sample: example.com DNS/SPF/DMARC/HTTPS security audit + x402 upgrade block",
+        "description": "Zero-friction live preview (no payment or API key required). Cached for 300s with X-Webin-Preview: true.",
+        "responses": {
+          "200": {
+            "description": "Capped live domain security audit JSON payload with upgrade instructions",
+            "headers": {
+              "X-Webin-Preview": { "description": "Always 'true' for free capped preview responses", "schema": { "type": "string", "enum": ["true"] } },
+              "Cache-Control": { "description": "public, max-age=300", "schema": { "type": "string" } }
+            },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/v1/preview/package-risk-brief": {
+      "get": {
+        "tags": ["Free Live Previews"],
+        "operationId": "previewPackageRiskBrief",
+        "summary": "FREE capped live sample: lodash@4.17.20 OSV.dev CVE & safe version brief (max 2 CVEs) + x402 upgrade block",
+        "description": "Zero-friction live preview (no payment or API key required). Cached for 300s with X-Webin-Preview: true.",
+        "responses": {
+          "200": {
+            "description": "Capped live package OSV risk brief JSON payload with upgrade instructions",
+            "headers": {
+              "X-Webin-Preview": { "description": "Always 'true' for free capped preview responses", "schema": { "type": "string", "enum": ["true"] } },
+              "Cache-Control": { "description": "public, max-age=300", "schema": { "type": "string" } }
+            },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
     "/mcp": {
       "post": {
         "tags": ["MCP"],
         "operationId": "invokeMcpJsonRpc",
-        "summary": "MCP Streamable HTTP JSON-RPC 2.0 endpoint",
-        "description": "`initialize`, `ping`, `tools/list`, and `tools/call` for `webin_free_sample` are FREE (HTTP 200). Paid `tools/call` invocations (`ai_model_mcp_security_intel`, `kr_corporate_public_signals`, `saas_pricing_changelog_monitor`) strictly enforce x402 v2 HTTP 402 payment ($0.02–$0.04 USDC on Base).",
+        "summary": "MCP Streamable HTTP JSON-RPC 2.0 endpoint (7 tools: 1 free + 6 paid)",
+        "description": "`initialize`, `ping`, `tools/list`, and `tools/call` for `webin_free_sample` are FREE (HTTP 200). Paid `tools/call` invocations (`url_to_clean_markdown`, `domain_dns_email_security_audit`, `package_osv_risk_brief`, `ai_model_mcp_security_intel`, `saas_pricing_changelog_monitor`, `kr_corporate_public_signals`) strictly enforce x402 v2 HTTP 402 payment ($0.005–$0.04 USDC on Base).",
         "parameters": [
           { "$ref": "#/components/parameters/PaymentSignatureHeader" }
         ],
@@ -341,6 +395,206 @@
             "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
             "content": { "application/json": { "schema": { "type": "object" } } }
           },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      }
+    },
+    "/v1/url-to-markdown": {
+      "post": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "convertUrlToCleanMarkdown",
+        "summary": "Convert any public URL to clean agent-ready Markdown with SSRF guard ($0.005 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": { "type": "string", "format": "uri", "example": "https://webinstudio-plugins.github.io/webin-studio-products/" },
+                  "includeLinks": { "type": "boolean", "default": true },
+                  "maxChars": { "type": "integer", "default": 12000, "minimum": 200, "maximum": 50000 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Clean Markdown, page metadata, token estimate, and top deduplicated links",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Invalid URL or blocked by SSRF guard (not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      },
+      "get": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "convertUrlToCleanMarkdownGet",
+        "summary": "Convert any public URL to clean Markdown via query params ($0.005 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" },
+          { "name": "url", "in": "query", "required": false, "schema": { "type": "string", "format": "uri", "default": "https://webinstudio-plugins.github.io/webin-studio-products/" } },
+          { "name": "includeLinks", "in": "query", "required": false, "schema": { "type": "boolean", "default": true } },
+          { "name": "maxChars", "in": "query", "required": false, "schema": { "type": "integer", "default": 12000 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Clean Markdown, page metadata, token estimate, and top deduplicated links",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Invalid URL or blocked by SSRF guard (not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      }
+    },
+    "/v1/domain-security-audit": {
+      "post": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "auditDomainDnsEmailSecurity",
+        "summary": "Audit domain DNS (DoH), SPF/DMARC, email providers & HTTPS headers with 0-100 score ($0.01 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "10000",
+          "priceUsd": 0.01
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "domain": { "type": "string", "default": "cloudflare.com", "example": "cloudflare.com" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "DNS records, SPF/DMARC validation, email provider detection, HTTPS headers, 0-100 score & copy-paste fixes",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Invalid or private/internal domain (not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      },
+      "get": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "auditDomainDnsEmailSecurityGet",
+        "summary": "Audit domain DNS, email & web security via query params ($0.01 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "10000",
+          "priceUsd": 0.01
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" },
+          { "name": "domain", "in": "query", "required": false, "schema": { "type": "string", "default": "cloudflare.com" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "DNS records, SPF/DMARC validation, email provider detection, HTTPS headers, 0-100 score & copy-paste fixes",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Invalid or private/internal domain (not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      }
+    },
+    "/v1/package-risk-brief": {
+      "post": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "generatePackageOsvRiskBrief",
+        "summary": "Audit npm/PyPI/OSV package CVEs, severity breakdown, deprecation & minimum safe version ($0.01 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "10000",
+          "priceUsd": 0.01
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "default": "express", "example": "lodash" },
+                  "ecosystem": { "type": "string", "default": "npm", "enum": ["npm", "PyPI", "Go", "crates.io", "Maven", "NuGet", "RubyGems", "Packagist"] },
+                  "version": { "type": "string", "example": "4.17.20" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Live OSV.dev CVEs, severity breakdown, npm/PyPI metadata & minimum safe fixed version recommendation",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Invalid package name (not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      },
+      "get": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "generatePackageOsvRiskBriefGet",
+        "summary": "Audit npm/PyPI/OSV package CVEs via query params ($0.01 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "10000",
+          "priceUsd": 0.01
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" },
+          { "name": "name", "in": "query", "required": false, "schema": { "type": "string", "default": "express" } },
+          { "name": "ecosystem", "in": "query", "required": false, "schema": { "type": "string", "default": "npm" } },
+          { "name": "version", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live OSV.dev CVEs, severity breakdown, npm/PyPI metadata & minimum safe fixed version recommendation",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Invalid package name (not charged)" },
           "402": { "$ref": "#/components/responses/PaymentRequired" }
         }
       }
