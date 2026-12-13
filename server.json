@@ -1,13 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.webinstudio-plugins/x402-intelligence-gateway",
+  "name": "kr.co.webinstudio/x402-intelligence-gateway",
   "title": "Webin Studio x402 Intelligence MCP Gateway",
-  "description": "Free live preview + x402 SaaS pricing, Korea KRX filings/financials & AI model/MCP CVE intel.",
-  "version": "1.1.0",
-  "repository": {
-    "url": "https://github.com/webinstudio-plugins/webin-x402-mcp-gateway",
-    "source": "github"
-  },
+  "description": "Free previews + x402 Base USDC agent utilities, AI/MCP CVEs, SaaS pricing & Korea KRX intel.",
+  "version": "2.0.0",
   "websiteUrl": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "remotes": [
     {
@@ -16,7 +12,7 @@
       "headers": [
         {
           "name": "PAYMENT-SIGNATURE",
-          "description": "Optional for free webin_free_sample tool. For paid tools ($0.02-$0.04 Base USDC), pass Base64 x402 v2 EIP-3009 authorization from HTTP 402 PAYMENT-REQUIRED.",
+          "description": "Optional for free webin_free_sample tool. For paid tools ($0.005-$0.04 Base USDC), pass Base64 x402 v2 EIP-3009 authorization from HTTP 402 PAYMENT-REQUIRED.",
           "isRequired": false,
           "isSecret": true
         }
