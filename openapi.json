@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Webin Studio x402 Paid MCP & Intelligence API",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "summary": "AI-agent native B2B intelligence & high-frequency micro-utility endpoints with 6 free live previews and x402 v2 (USDC on Base, eip155:8453) MCP Streamable HTTP.",
     "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 6 paid x402 v2 tools ($0.005-$0.04 Base Mainnet USDC) and 6 free live preview endpoints: SSRF-guarded URL-to-Clean-Markdown ($0.005), Domain DNS/Email/Web Security Audit ($0.01), Package OSV.dev Risk Brief ($0.01), 450+ AI Model Prices + MCP Registry + OSV CVEs ($0.02), SaaS Pricing & Changelog Drift ($0.03), and Bilingual Korea KRX Corporate Signals ($0.04). Discovery endpoints, GET /v1/preview/* live samples, and MCP tool webin_free_sample are free.",
     "contact": {
@@ -36,11 +36,14 @@
       "get": {
         "tags": ["Discovery"],
         "operationId": "getCatalog",
-        "summary": "Service catalog & x402 pricing overview",
+        "summary": "Service catalog JSON (API/agents) or Interactive Developer Playground HTML (browsers)",
         "responses": {
           "200": {
-            "description": "Service metadata and priced tools catalog",
-            "content": { "application/json": { "schema": { "type": "object" } } }
+            "description": "Service metadata and priced tools catalog (JSON) or Interactive x402 & MCP Playground (HTML when Accept includes text/html and format != json)",
+            "content": {
+              "application/json": { "schema": { "type": "object" } },
+              "text/html": { "schema": { "type": "string" } }
+            }
           }
         }
       }
