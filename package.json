@@ -1,0 +1,36 @@
+{
+  "name": "webin-x402-mcp-gateway",
+  "version": "2.0.0",
+  "description": "Free live previews + x402 Base Mainnet USDC agent utilities (URL-to-Markdown, Domain DNS/Email Security Audit, Package OSV.dev CVE Brief, AI/MCP Intel, SaaS Pricing & Korea KRX Signals) via Streamable HTTP & stdio MCP.",
+  "type": "module",
+  "main": "./bin/mcp-stdio.mjs",
+  "bin": {
+    "webin-x402-mcp-gateway": "./bin/mcp-stdio.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/mcp-stdio.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "author": "Webin Studio <support@webinstudio.co.kr>",
+  "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webinstudio-plugins/webin-x402-mcp-gateway.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "base",
+    "usdc",
+    "ai-agents",
+    "security",
+    "osv",
+    "dns",
+    "markdown",
+    "krx"
+  ]
+}
