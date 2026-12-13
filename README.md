@@ -1,10 +1,10 @@
-# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.2.0`)
+# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.3.0`)
 
 [![webinstudio-plugins/webin-x402-mcp-gateway MCP server](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway/badges/score.svg)](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway)
 
-Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive Developer Playground on `GET /`** (for browser visitors; JSON preserved for API/agent clients and `/?format=json`), **8 zero-friction free live previews**, **8 pay-per-call Base Mainnet USDC (`x402 v2`, `eip155:8453`) micro-APIs ($0.005–$0.04/call)**, and **9 MCP tools**.
+Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive Developer Playground on `GET /`** (for browser visitors; JSON preserved for API/agent clients and `/?format=json`), **10 zero-friction free live previews**, **10 pay-per-call Base Mainnet USDC (`x402 v2`, `eip155:8453`) micro-APIs ($0.005–$0.04/call)**, and **12 MCP tools** (including 2 free discovery/preview tools: `list_gateway_capabilities` and `webin_free_sample`, plus authoritative MCP `initialize.instructions`).
 
-- **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (browse all 9 tools, inspect quality score, or test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
+- **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (browse all 12 tools, inspect quality score, or test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
 - **Glama Remote Connector:** [glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway](https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway)
 - **Live Production Gateway & Playground:** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev`
 - **MCP Endpoint (Streamable HTTP):** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp`
@@ -17,32 +17,38 @@ Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable
 ## Try Live for Free (No Wallet or API Key Required)
 
 ```bash
-# 1. Free deterministic preview — Prompt Injection, Unicode Tag Block decoder & secret-masking firewall (<3ms)
+# 1. Free deterministic preview — URL Phishing, SSRF, IP Obfuscation & IDN Homograph Check (<1ms, zero network calls)
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/url-safety-check
+
+# 2. Free deterministic preview — Broken LLM JSON Repair & requiredKeys Schema Validator (<1ms, zero external calls)
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/json-repair-validate
+
+# 3. Free deterministic preview — Prompt Injection, Unicode Tag Block decoder & secret-masking firewall (<3ms)
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prompt-injection-scan
 
-# 2. Free live preview — GitHub Repo Due Diligence & health/security signals
+# 4. Free live preview — GitHub Repo Due Diligence & health/security signals
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/github-repo-intel
 
-# 3. Free capped live preview — Clean agent-ready Markdown (600 chars)
+# 5. Free capped live preview — Clean agent-ready Markdown (600 chars)
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/url-to-markdown
 
-# 4. Free capped live preview — example.com DNS/SPF/DMARC/HTTPS security audit
+# 6. Free capped live preview — example.com DNS/SPF/DMARC/HTTPS security audit
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/domain-security-audit
 
-# 5. Free capped live preview — lodash@4.17.20 OSV.dev CVE & safe version brief
+# 7. Free capped live preview — lodash@4.17.20 OSV.dev CVE & safe version brief
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/package-risk-brief
 
-# 6. Free capped live preview — Top 3 live AI models + 2 OSV CVEs
+# 8. Free capped live preview — Top 3 live AI models + 2 OSV CVEs
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ai-mcp-intel
 
-# 7. Free capped live preview — Samsung (005930) snapshot + KOSPI close
+# 9. Free capped live preview — Samsung (005930) snapshot + KOSPI close
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr-corporate-signals
 
-# 8. Free capped live preview — GitHub pricing tiers
+# 10. Free capped live preview — GitHub pricing tiers
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/saas-pricing
 ```
 
-Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the free read-only tool `webin_free_sample`:
+Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the free read-only tools `list_gateway_capabilities` (full 10-API pricing & schema catalog) and `webin_free_sample`:
 
 ```json
 {
@@ -59,6 +65,10 @@ Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the fr
 
 | Tool / Endpoint | Price (USDC) | Atomic Units (6 dec) | Description |
 | :--- | :---: | :---: | :--- |
+| MCP tool `list_gateway_capabilities` (`POST /mcp`) | Free | `0` | Structured discovery catalog of all 10 paid APIs, pricing (`$0.005–$0.04`), free preview URLs & JSON input schemas |
+| MCP tool `webin_free_sample` (`POST /mcp`) | Free | `0` | Read-only live sample from any of the 10 datasets with zero payment required |
+| `GET /v1/preview/url-safety-check` | Free | `0` | Deterministic `<1ms` URL phishing & SSRF check preview on built-in suspicious URL or `?url=` (up to 512 chars) |
+| `GET/POST /v1/preview/json-repair-validate` | Free | `0` | Deterministic `<1ms` LLM JSON repair & validator preview on built-in broken sample or `?raw=` / JSON body (up to 1,000 chars) |
 | `GET /v1/preview/prompt-injection-scan` | Free | `0` | Deterministic `<3ms` firewall preview on built-in trojan `AGENTS.md` sample or first 500 chars of `?text=` |
 | `GET /v1/preview/github-repo-intel` | Free | `0` | Live preview: `webinstudio-plugins/webin-x402-mcp-gateway` due diligence (or summary metadata for `?repo=owner/repo`) |
 | `GET /v1/preview/url-to-markdown` | Free | `0` | Live capped preview: clean agent-ready Markdown (600 chars, `Cache-Control: max-age=300`) |
@@ -67,7 +77,8 @@ Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the fr
 | `GET /v1/preview/ai-mcp-intel` | Free | `0` | Live capped preview: top 3 AI models + 2 OSV CVEs |
 | `GET /v1/preview/kr-corporate-signals` | Free | `0` | Live capped preview: Samsung `005930` snapshot + KOSPI close |
 | `GET /v1/preview/saas-pricing` | Free | `0` | Live capped preview: GitHub pricing tiers |
-| MCP tool `webin_free_sample` (`POST /mcp`) | Free | `0` | Read-only live sample from any of the 8 datasets with zero payment required |
+| `url_phishing_ssrf_safety_check` (`POST/GET /v1/url-safety-check`) | `$0.005` | `5000` | `<1ms` pure edge-CPU URL firewall (zero network SSRF): private/loopback/metadata IPs, octal/hex/decimal IP obfuscation, dangerous schemes (`javascript:`, `data:`, `file:`, `gopher:`, `dict:`), `@` spoofing, Punycode/IDN homographs, credential query params & open redirects |
+| `llm_json_repair_and_validate` (`POST/GET /v1/json-repair-validate`) | `$0.005` | `5000` | `<1ms` pure edge-CPU LLM JSON repairer (up to 200 KB POST / 8 KB GET): strips markdown fences & comments safely, fixes trailing commas, single quotes, unquoted keys, Python `True`/`False`/`None`, balances unclosed brackets & checks `requiredKeys` |
 | `prompt_injection_unicode_firewall` (`POST/GET /v1/prompt-injection-scan`) | `$0.005` | `5000` | `<3ms` edge-CPU firewall (up to 200 KB POST / 8 KB GET): BiDi, zero-width & Unicode Tag Block ASCII decoder, prompt overrides, shell exfil, masked secrets & sandbox bypass flags |
 | `url_to_clean_markdown` (`POST/GET /v1/url-to-markdown`) | `$0.005` | `5000` | Strict SSRF-guarded URL to clean Markdown, metadata, token count & top links |
 | `github_repo_due_diligence` (`POST/GET /v1/github-repo-intel`) | `$0.01` | `10000` | Strict `owner/repo` live GitHub metadata, latest release, 30d activity health signals & security notes (~1.5 KB JSON) |
@@ -80,8 +91,8 @@ Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the fr
 
 ## x402 v2 Payment Flow
 
-1. Agent tests live data quality via `GET /v1/preview/*` or MCP tool `webin_free_sample` (free, HTTP `200`).
-2. Agent calls any paid REST route (e.g. `POST /v1/url-to-markdown`, `GET /v1/domain-security-audit?domain=cloudflare.com`) or paid MCP `tools/call` without payment.
+1. Agent inspects all capabilities & schemas via `list_gateway_capabilities` and tests live output via `GET /v1/preview/*` or MCP tool `webin_free_sample` (free, HTTP `200`).
+2. Agent calls any paid REST route (e.g. `POST /v1/url-safety-check`, `POST /v1/json-repair-validate`, `POST /v1/url-to-markdown`) or paid MCP `tools/call` without payment.
 3. Gateway responds with `HTTP 402 Payment Required` and Base64-encoded `PAYMENT-REQUIRED` header specifying Base Mainnet (`eip155:8453`), USDC contract (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), exact atomic amount (`5000`–`40000`), and `payTo` wallet (`0xbcb931f98f736bda1896644d34be817cdde63887`).
 4. Agent signs an EIP-3009 `transferWithAuthorization` payload and retries with `PAYMENT-SIGNATURE: <Base64 JSON>` (or MCP `params._meta["x402/payment"]`).
 5. Gateway verifies via PayAI facilitator (`verify -> execute -> settle`), executes the live tool (failed upstreams or SSRF/validation rejections are never settled), settles on-chain, and returns `200 OK` with Base64-encoded `PAYMENT-RESPONSE` receipt header.

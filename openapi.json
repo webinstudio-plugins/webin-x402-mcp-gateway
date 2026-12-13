@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Webin Studio x402 Paid MCP & Intelligence API",
-    "version": "2.2.0",
-    "summary": "AI-agent native B2B intelligence, security firewall & high-frequency micro-utility endpoints with 8 free live previews and x402 v2 (USDC on Base, eip155:8453) MCP Streamable HTTP.",
-    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 8 paid x402 v2 tools ($0.005-$0.04 Base Mainnet USDC) and 8 free live preview endpoints: Prompt Injection & Unicode Tag Firewall ($0.005), SSRF-guarded URL-to-Clean-Markdown ($0.005), GitHub Repo Due Diligence ($0.01), Domain DNS/Email/Web Security Audit ($0.01), Package OSV.dev Risk Brief ($0.01), 450+ AI Model Prices + MCP Registry + OSV CVEs ($0.02), SaaS Pricing & Changelog Drift ($0.03), and Bilingual Korea KRX Corporate Signals ($0.04). Discovery endpoints, GET /v1/preview/* live samples, and MCP tool webin_free_sample are free.",
+    "version": "2.3.0",
+    "summary": "AI-agent native B2B intelligence, <1ms edge security guardrails & high-frequency micro-utility endpoints with 10 free live previews, 12 MCP tools, and x402 v2 (USDC on Base, eip155:8453) MCP Streamable HTTP.",
+    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 10 paid x402 v2 tools ($0.005-$0.04 Base Mainnet USDC), 10 free live preview endpoints, and 2 free MCP discovery/preview tools (`list_gateway_capabilities`, `webin_free_sample`): <1ms URL Phishing & SSRF Safety Check ($0.005), <1ms LLM JSON Repair & Validator ($0.005), <3ms Prompt Injection & Unicode Tag Firewall ($0.005), SSRF-guarded URL-to-Clean-Markdown ($0.005), GitHub Repo Due Diligence ($0.01), Domain DNS/Email/Web Security Audit ($0.01), Package OSV.dev Risk Brief ($0.01), 450+ AI Model Prices + MCP Registry + OSV CVEs ($0.02), SaaS Pricing & Changelog Drift ($0.03), and Bilingual Korea KRX Corporate Signals ($0.04).",
     "contact": {
       "name": "Webin Studio Support",
       "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
@@ -266,12 +266,86 @@
         }
       }
     },
+    "/v1/preview/url-safety-check": {
+      "get": {
+        "tags": ["Free Live Previews"],
+        "operationId": "previewUrlSafetyCheck",
+        "summary": "FREE deterministic <1ms URL phishing & SSRF safety check preview (built-in suspicious URL or ?url= up to 512 chars) + x402 upgrade block",
+        "description": "Zero-friction <1ms pure edge-CPU URL firewall preview (zero network calls, no payment required). Detects private/metadata IPs, octal/hex/decimal IP obfuscation, dangerous schemes, @ authority spoofing, Punycode/IDN homographs, credential query params & open redirects.",
+        "parameters": [
+          { "name": "url", "in": "query", "required": false, "schema": { "type": "string", "maxLength": 512 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live URL safety check preview payload with riskScore, verdict, findings[], canonicalUrl & upgrade instructions",
+            "headers": {
+              "X-Webin-Preview": { "description": "Always 'true' for free capped preview responses", "schema": { "type": "string", "enum": ["true"] } },
+              "Cache-Control": { "description": "public, max-age=300", "schema": { "type": "string" } }
+            },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      }
+    },
+    "/v1/preview/json-repair-validate": {
+      "get": {
+        "tags": ["Free Live Previews"],
+        "operationId": "previewJsonRepairValidateGet",
+        "summary": "FREE deterministic <1ms LLM JSON repair & validator preview via GET (built-in broken sample or ?raw= up to 1,000 chars)",
+        "description": "Zero-friction <1ms pure edge-CPU JSON repair preview (zero external calls, no payment required). Strips markdown fences, comments, trailing commas, single quotes, Python True/False/None & balances unclosed brackets.",
+        "parameters": [
+          { "name": "raw", "in": "query", "required": false, "schema": { "type": "string", "maxLength": 1000 } },
+          { "name": "requiredKeys", "in": "query", "required": false, "schema": { "type": "string", "description": "Comma-separated required keys" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live JSON repair preview payload with repairedJson, parsed, fixesApplied[], missingRequiredKeys[], valid & upgrade instructions",
+            "headers": {
+              "X-Webin-Preview": { "description": "Always 'true' for free capped preview responses", "schema": { "type": "string", "enum": ["true"] } },
+              "Cache-Control": { "description": "public, max-age=300", "schema": { "type": "string" } }
+            },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Free Live Previews"],
+        "operationId": "previewJsonRepairValidatePost",
+        "summary": "FREE deterministic <1ms LLM JSON repair & validator preview via POST JSON body (up to 1,000 chars)",
+        "description": "Zero-friction <1ms pure edge-CPU JSON repair preview via POST JSON body (no payment required).",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "raw": { "type": "string", "maxLength": 1000 },
+                  "requiredKeys": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Live JSON repair preview payload with upgrade instructions",
+            "headers": {
+              "X-Webin-Preview": { "description": "Always 'true' for free capped preview responses", "schema": { "type": "string", "enum": ["true"] } },
+              "Cache-Control": { "description": "public, max-age=300", "schema": { "type": "string" } }
+            },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Invalid JSON wrapper body" }
+        }
+      }
+    },
     "/mcp": {
       "post": {
         "tags": ["MCP"],
         "operationId": "invokeMcpJsonRpc",
-        "summary": "MCP Streamable HTTP JSON-RPC 2.0 endpoint (9 tools: 1 free + 8 paid)",
-        "description": "`initialize`, `ping`, `tools/list`, and `tools/call` for `webin_free_sample` are FREE (HTTP 200). Paid `tools/call` invocations (`prompt_injection_unicode_firewall`, `url_to_clean_markdown`, `github_repo_due_diligence`, `domain_dns_email_security_audit`, `package_osv_risk_brief`, `ai_model_mcp_security_intel`, `saas_pricing_changelog_monitor`, `kr_corporate_public_signals`) strictly enforce x402 v2 HTTP 402 payment ($0.005–$0.04 USDC on Base).",
+        "summary": "MCP Streamable HTTP JSON-RPC 2.0 endpoint (12 tools: 2 free + 10 paid)",
+        "description": "`initialize` (with authoritative server `instructions`), `ping`, `tools/list`, and `tools/call` for `list_gateway_capabilities` & `webin_free_sample` are FREE (HTTP 200). Paid `tools/call` invocations (`url_phishing_ssrf_safety_check`, `llm_json_repair_and_validate`, `prompt_injection_unicode_firewall`, `url_to_clean_markdown`, `github_repo_due_diligence`, `domain_dns_email_security_audit`, `package_osv_risk_brief`, `ai_model_mcp_security_intel`, `saas_pricing_changelog_monitor`, `kr_corporate_public_signals`) strictly enforce x402 v2 HTTP 402 payment ($0.005–$0.04 USDC on Base).",
         "parameters": [
           { "$ref": "#/components/parameters/PaymentSignatureHeader" }
         ],
@@ -780,6 +854,140 @@
             "content": { "application/json": { "schema": { "type": "object" } } }
           },
           "400": { "description": "Invalid owner/repo slug or repository not found (not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      }
+    },
+    "/v1/url-safety-check": {
+      "post": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "checkUrlPhishingSsrfSafety",
+        "summary": "Deterministic <1ms URL phishing, SSRF, IP obfuscation & IDN homograph safety check ($0.005 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "maxLength": 8192,
+                    "example": "https://login.google.com@0x7f000001/oauth/callback?api_key=sk_demo_123456&next=https://evil.invalid/steal"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic riskScore (0-100), verdict (SAFE|CAUTION|BLOCK), findings[], parsed details & normalized canonicalUrl",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Empty, non-string, or oversized URL (>8 KB, not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      },
+      "get": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "checkUrlPhishingSsrfSafetyGet",
+        "summary": "Deterministic <1ms URL phishing & SSRF safety check via query param ?url= ($0.005 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" },
+          { "name": "url", "in": "query", "required": false, "schema": { "type": "string", "maxLength": 8192 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deterministic riskScore (0-100), verdict (SAFE|CAUTION|BLOCK), findings[], parsed details & normalized canonicalUrl",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Empty, non-string, or oversized URL (>8 KB, not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      }
+    },
+    "/v1/json-repair-validate": {
+      "post": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "repairAndValidateLlmJson",
+        "summary": "Deterministic <1ms broken LLM JSON repair & requiredKeys schema validation ($0.005 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "raw": { "type": "string", "maxLength": 204800, "example": "```json\n{\n  'status': 'ok',\n  verified: True,\n  items: [{ id: 1, },],\n" },
+                  "requiredKeys": { "type": "array", "items": { "type": "string" }, "default": [] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured repairedJson, parsed, fixesApplied[], missingRequiredKeys[], and valid boolean",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Empty, non-string, or oversized raw payload (>200 KB POST, not charged)" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" }
+        }
+      },
+      "get": {
+        "tags": ["Paid Intelligence"],
+        "operationId": "repairAndValidateLlmJsonGet",
+        "summary": "Deterministic <1ms broken LLM JSON repair & validation via query param ?raw= ($0.005 USDC)",
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        },
+        "parameters": [
+          { "$ref": "#/components/parameters/PaymentSignatureHeader" },
+          { "name": "raw", "in": "query", "required": false, "schema": { "type": "string", "maxLength": 8192 } },
+          { "name": "requiredKeys", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured repairedJson, parsed, fixesApplied[], missingRequiredKeys[], and valid boolean",
+            "headers": { "PAYMENT-RESPONSE": { "$ref": "#/components/headers/PaymentResponse" } },
+            "content": { "application/json": { "schema": { "type": "object" } } }
+          },
+          "400": { "description": "Empty, non-string, or oversized GET query (>8 KB, not charged)" },
           "402": { "$ref": "#/components/responses/PaymentRequired" }
         }
       }

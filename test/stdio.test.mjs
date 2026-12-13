@@ -35,7 +35,7 @@ test('stdio bridge returns JSON-RPC -32700 parse error for malformed input', asy
   assert.equal(msg.error.code, -32700);
 });
 
-test('stdio bridge initializes and lists all 9 live MCP tools', async () => {
+test('stdio bridge initializes with instructions and lists all 12 live MCP tools', async () => {
   const child = spawn(process.execPath, [path.join(root, 'bin/mcp-stdio.mjs')], {
     stdio: ['pipe', 'pipe', 'pipe'],
   });
@@ -54,8 +54,13 @@ test('stdio bridge initializes and lists all 9 live MCP tools', async () => {
   const initResp = lines.find((m) => m.id === 1);
   const listResp = lines.find((m) => m.id === 2);
   assert.ok(initResp?.result?.serverInfo?.name);
-  assert.equal(listResp?.result?.tools?.length, 9);
+  assert.ok(typeof initResp?.result?.instructions === 'string' && initResp.result.instructions.length > 50);
+  assert.equal(listResp?.result?.tools?.length, 12);
   const names = listResp.result.tools.map((t) => t.name);
+  assert.ok(names.includes('list_gateway_capabilities'));
+  assert.ok(names.includes('webin_free_sample'));
+  assert.ok(names.includes('url_phishing_ssrf_safety_check'));
+  assert.ok(names.includes('llm_json_repair_and_validate'));
   assert.ok(names.includes('prompt_injection_unicode_firewall'));
   assert.ok(names.includes('github_repo_due_diligence'));
 });
