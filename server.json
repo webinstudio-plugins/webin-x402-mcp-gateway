@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.co.webinstudio/x402-intelligence-gateway",
   "title": "Webin Studio x402 Intelligence MCP Gateway",
-  "description": "29 Base USDC x402 real-time onchain, market, email, weather, compliance & AI security APIs.",
-  "version": "2.5.0",
+  "description": "39 Base USDC x402 DeFi, prediction, Solana, ENS, web extract, research, OSV & AI security APIs.",
+  "version": "2.6.0",
   "websiteUrl": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "remotes": [
     {

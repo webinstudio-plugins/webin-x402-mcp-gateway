@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Webin Studio x402 Paid MCP & Intelligence API",
-    "version": "2.5.0",
-    "summary": "AI-agent native real-time onchain, market data, data enrichment, compliance & <1ms AI security guardrail APIs with 29 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 29 free previews, and 17 Grade-A MCP tools (x402 v2, eip155:8453).",
-    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 29 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 29 free live previews, full Coinbase Bazaar Draft 2020-12 discovery schemas, and 17 Grade-A MCP tools covering Base/EVM/Solana token risk verdicts, email MX/SPF/DMARC/disposable verification, batched Base/ETH/Arb JSON-RPC gas & wallet intel, Hyperliquid/OKX perp funding & Fear/Greed pulse, crypto news RSS digest, Open-Meteo/NOAA weather alerts, 160+ FX & DefiLlama stablecoin pegs, authoritative RDAP WHOIS, SEC EDGAR & OFAC compliance screening, URL-to-Markdown ($0.002), domain security audit ($0.005), and <1ms edge AI security guardrails.",
+    "version": "2.6.0",
+    "summary": "AI-agent native real-time DeFi, prediction markets, multi-chain onchain, batch web extraction, research, OSV CVE, IP/ASN, compliance & <1ms AI security guardrail APIs with 39 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 39 free previews, and 19 Grade-A MCP tools (x402 v2, eip155:8453).",
+    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 39 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 39 free live previews, full Coinbase Bazaar Draft 2020-12 discovery schemas, and 19 Grade-A MCP tools covering SSRF-safe parallel web batch extraction (1-5 URLs), Polymarket/Kalshi v2/Manifold prediction market odds, DefiLlama DeFi yields & TVL, Solana wallet/SPL RPC intel, Hacker News/arXiv/Wikipedia tech research meta-search, Google OSV.dev CVE lookup, IPv4/IPv6 ASN/bogon/cloud threat intel, .eth/.base.eth ENS & Basename resolution, Base/ETH/Arbitrum tx & receipt decoding, GitHub release cadence pulse, plus all 29 v2.5.0 onchain, market, verification, compliance & <1ms edge AI security guardrails.",
     "contact": {
       "name": "Webin Studio Support",
       "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
@@ -14,7 +14,7 @@
       "name": "MIT",
       "url": "https://opensource.org/licenses/MIT"
     },
-    "x-guidance": "Base URL: https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev. Payment protocol: x402 v2 exact EIP-3009 USDC on Base Mainnet (eip155:8453, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xbcb931f98f736bda1896644d34be817cdde63887). Prices range from $0.001 to $0.04 USDC/call; all 29 paid routes support BOTH GET (query params) and POST (JSON body) and emit valid Coinbase Bazaar Draft 2020-12 extensions on HTTP 402. Free discovery & samples (no payment or API key): GET /v1/preview/* (all 29 datasets), GET /.well-known/x402, GET /.well-known/x402.json, GET /llms.txt, and Streamable HTTP MCP at POST /mcp (17 read-only tools including free list_gateway_capabilities and webin_free_sample). Settlement strictly follows verify -> execute -> settle: HTTP 400 validation errors and upstream failures are never settled."
+    "x-guidance": "Base URL: https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev. Payment protocol: x402 v2 exact EIP-3009 USDC on Base Mainnet (eip155:8453, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xbcb931f98f736bda1896644d34be817cdde63887). Prices range from $0.001 to $0.04 USDC/call; all 39 paid routes support BOTH GET (query params) and POST (JSON body) and emit valid Coinbase Bazaar Draft 2020-12 extensions on HTTP 402. Free discovery & samples (no payment or API key): GET /v1/preview/* (all 39 datasets), GET /.well-known/x402, GET /.well-known/x402.json, GET /llms.txt, and Streamable HTTP MCP at POST /mcp (19 read-only tools including free list_gateway_capabilities and webin_free_sample). Settlement strictly follows verify -> execute -> settle: HTTP 400 validation errors and upstream failures are never settled."
   },
   "servers": [
     {
@@ -6374,6 +6374,1766 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "amount": "5000",
           "priceUsd": 0.005
+        }
+      }
+    },
+    "/v1/preview/web-batch-extract": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "webBatchExtractPreview",
+        "summary": "Free live preview: SSRF-safe web batch extraction (1 URL, 500 chars)",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/web-batch-extract": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "webBatchExtractPost",
+        "summary": "SSRF-safe parallel extraction of 1-5 public URLs into clean agent-ready Markdown, metadata, links & JSON-LD ($0.005 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "minItems": 1,
+                    "maxItems": 5
+                  },
+                  "includeLinks": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "maxCharsPerUrl": {
+                    "type": "integer",
+                    "default": 6000
+                  }
+                },
+                "required": [
+                  "urls"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "webBatchExtractGet",
+        "summary": "SSRF-safe parallel extraction of 1-5 public URLs into clean agent-ready Markdown, metadata, links & JSON-LD ($0.005 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "urls",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated 1-5 public http(s) URLs",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "includeLinks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "maxCharsPerUrl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 6000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        }
+      }
+    },
+    "/v1/preview/prediction-market-odds": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "predictionMarketOddsPreview",
+        "summary": "Free live preview: Bitcoin prediction market odds consensus (top 3)",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/prediction-market-odds": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "predictionMarketOddsPost",
+        "summary": "Live cross-market prediction odds consensus across Polymarket Gamma, Kalshi v2 (_dollars/_fp) & Manifold ($0.005 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "description": "Optional event/topic keyword"
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "default": 10
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "predictionMarketOddsGet",
+        "summary": "Live cross-market prediction odds consensus across Polymarket Gamma, Kalshi v2 (_dollars/_fp) & Manifold ($0.005 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        }
+      }
+    },
+    "/v1/preview/defi-yield-tvl": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "defiYieldTvlPreview",
+        "summary": "Free live preview: Base stablecoin DefiLlama yields >$1M TVL (top 3)",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/defi-yield-tvl": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "defiYieldTvlPost",
+        "summary": "Live DefiLlama risk-filtered DeFi yields & protocol TVL by chain, protocol, stablecoinOnly & minTvl ($0.003 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chain": {
+                    "type": "string"
+                  },
+                  "protocol": {
+                    "type": "string"
+                  },
+                  "stablecoinOnly": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "minTvl": {
+                    "type": "number",
+                    "default": 1000000
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "default": 15
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "3000",
+          "priceUsd": 0.003
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "defiYieldTvlGet",
+        "summary": "Live DefiLlama risk-filtered DeFi yields & protocol TVL by chain, protocol, stablecoinOnly & minTvl ($0.003 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "protocol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stablecoinOnly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "minTvl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 1000000
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "3000",
+          "priceUsd": 0.003
+        }
+      }
+    },
+    "/v1/preview/solana-wallet-intel": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "solanaWalletIntelPreview",
+        "summary": "Free live preview: Solana wallet SOL/USDC/SPL & cluster epoch health",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/solana-wallet-intel": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "solanaWalletIntelPost",
+        "summary": "Live Solana Mainnet public RPC SOL balance, USDC/top SPL holdings, recent tx signatures & epoch health ($0.002 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "default": 10
+                  }
+                },
+                "required": [
+                  "address"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "solanaWalletIntelGet",
+        "summary": "Live Solana Mainnet public RPC SOL balance, USDC/top SPL holdings, recent tx signatures & epoch health ($0.002 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      }
+    },
+    "/v1/preview/tech-research-search": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "techResearchSearchPreview",
+        "summary": "Free live preview: Model Context Protocol research meta-search",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/tech-research-search": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "techResearchSearchPost",
+        "summary": "Keyless multi-source technical research meta-search across Hacker News Algolia, arXiv & Wikipedia ($0.003 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string"
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "default": 5
+                  }
+                },
+                "required": [
+                  "q"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "3000",
+          "priceUsd": 0.003
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "techResearchSearchGet",
+        "summary": "Keyless multi-source technical research meta-search across Hacker News Algolia, arXiv & Wikipedia ($0.003 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "3000",
+          "priceUsd": 0.003
+        }
+      }
+    },
+    "/v1/preview/osv-vuln-lookup": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "osvVulnLookupPreview",
+        "summary": "Free live preview: Google OSV.dev lookup for npm:axios@1.6.0",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/osv-vuln-lookup": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "osvVulnLookupPost",
+        "summary": "Live Google OSV.dev CVE/GHSA vulnerability lookup for npm, PyPI, Go, crates.io & Maven with upgrade advice ($0.002 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ecosystem": {
+                    "type": "string",
+                    "default": "npm"
+                  },
+                  "package": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "package"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "osvVulnLookupGet",
+        "summary": "Live Google OSV.dev CVE/GHSA vulnerability lookup for npm, PyPI, Go, crates.io & Maven with upgrade advice ($0.002 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "npm"
+            }
+          },
+          {
+            "name": "package",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      }
+    },
+    "/v1/preview/ip-asn-threat-intel": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "ipAsnThreatIntelPreview",
+        "summary": "Free live preview: IP/ASN/RIR/Geo threat intel for 8.8.8.8",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/ip-asn-threat-intel": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "ipAsnThreatIntelPost",
+        "summary": "Live IPv4/IPv6 ASN, BGP prefix, RIR, geo, RFC1918/bogon & cloud hosting intel via RIPEstat + ipwho.is ($0.002 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ip": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ip"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "ipAsnThreatIntelGet",
+        "summary": "Live IPv4/IPv6 ASN, BGP prefix, RIR, geo, RFC1918/bogon & cloud hosting intel via RIPEstat + ipwho.is ($0.002 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "ip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      }
+    },
+    "/v1/preview/ens-basename-resolve": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "ensBasenameResolvePreview",
+        "summary": "Free live preview: Base Basename resolution for jesse.base.eth",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/ens-basename-resolve": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "ensBasenameResolvePost",
+        "summary": "Resolve .eth ENS names, .base.eth Basenames, or 0x reverse lookups incl. Base L2ReverseRegistrar ($0.001 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.001000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "1000",
+          "priceUsd": 0.001
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "ensBasenameResolveGet",
+        "summary": "Resolve .eth ENS names, .base.eth Basenames, or 0x reverse lookups incl. Base L2ReverseRegistrar ($0.001 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.001000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "1000",
+          "priceUsd": 0.001
+        }
+      }
+    },
+    "/v1/preview/evm-tx-receipt-decode": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "evmTxReceiptDecodePreview",
+        "summary": "Free live preview: Confirmed Base Mainnet USDC transfer tx decoder",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/evm-tx-receipt-decode": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "evmTxReceiptDecodePost",
+        "summary": "Live Base/Ethereum/Arbitrum tx & receipt decoder: status, gas/L1 fee, 4-byte OpenChain selector & ERC-20 logs ($0.002 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "txHash": {
+                    "type": "string"
+                  },
+                  "chain": {
+                    "type": "string",
+                    "enum": [
+                      "base",
+                      "ethereum",
+                      "arbitrum"
+                    ],
+                    "default": "base"
+                  }
+                },
+                "required": [
+                  "txHash"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "evmTxReceiptDecodeGet",
+        "summary": "Live Base/Ethereum/Arbitrum tx & receipt decoder: status, gas/L1 fee, 4-byte OpenChain selector & ERC-20 logs ($0.002 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "txHash",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "base"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      }
+    },
+    "/v1/preview/github-release-pulse": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "githubReleasePulsePreview",
+        "summary": "Free live preview: GitHub release pulse for modelcontextprotocol/servers",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/github-release-pulse": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "githubReleasePulsePost",
+        "summary": "Live GitHub release cadence, asset downloads, prerelease & breaking-change pulse with Atom fallback ($0.002 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "repo": {
+                    "type": "string"
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "default": 10
+                  }
+                },
+                "required": [
+                  "repo"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "githubReleasePulseGet",
+        "summary": "Live GitHub release cadence, asset downloads, prerelease & breaking-change pulse with Atom fallback ($0.002 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "repo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with latencyMs and ok=true",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid, oversized, or SSRF-blocked input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "2000",
+          "priceUsd": 0.002
         }
       }
     }

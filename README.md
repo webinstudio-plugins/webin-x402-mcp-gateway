@@ -1,10 +1,10 @@
-# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.5.0`)
+# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.6.0`)
 
 [![webinstudio-plugins/webin-x402-mcp-gateway MCP server](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway/badges/score.svg)](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway)
 
-Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive 29-Card Developer Playground on `GET /`** (with category filter tabs: `All (29)`, `Onchain & Market (7)`, `Web & Data Enrichment (8)`, `AI Security & Guardrails (7)`, `Dev & Compliance (7)`; JSON preserved for API/agent clients and `/?format=json`), **29 free live previews**, **29 paid Base Mainnet USDC endpoints (`x402 v2`, `eip155:8453`, `$0.001–$0.04`/call)**, full **Coinbase Bazaar Draft 2020-12 discovery compliance** (`extensions.bazaar.{info, schema}`, `/.well-known/x402`, `openapi.json` `x-payment-info`), and **17 Grade-A MCP tools** (2 free discovery/preview tools: `list_gateway_capabilities` and `webin_free_sample`, plus 15 paid tools and concise `initialize.instructions`).
+Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive 39-Card Developer Playground on `GET /`** (with category filter tabs: `All (39)`, `Onchain & Market (12)`, `Web & Data Enrichment (10)`, `AI Security & Guardrails (9)`, `Dev & Compliance (8)`; JSON preserved for API/agent clients and `/?format=json`), **39 free live previews**, **39 paid Base Mainnet USDC endpoints (`x402 v2`, `eip155:8453`, `$0.001–$0.04`/call)**, full **Coinbase Bazaar Draft 2020-12 discovery compliance** (`extensions.bazaar.{info, schema}`, `/.well-known/x402`, `openapi.json` `x-payment-info`), and **19 Grade-A MCP tools** (2 free discovery/preview tools: `list_gateway_capabilities` and `webin_free_sample`, plus 17 paid tools and concise `initialize.instructions`).
 
-- **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (17 Grade-A MCP tools — test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
+- **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (19 Grade-A MCP tools — test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
 - **Glama Remote Connector:** [glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway](https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway)
 - **Live Production Gateway & Playground:** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev`
 - **MCP Endpoint (Streamable HTTP):** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp`
@@ -14,10 +14,15 @@ Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable
 - **Facilitator:** PayAI (`https://facilitator.payai.network`, `verify -> execute -> settle`, real on-chain Base Mainnet USDC settlements verified!)
 - **Base Mainnet USDC `payTo`:** `0xbcb931f98f736bda1896644d34be817cdde63887`
 
-## Try Any of the 29 Live Previews for Free (No Wallet or API Key Required)
+## Try Any of the 39 Live Previews for Free (No Wallet or API Key Required)
 
 ```bash
-# Onchain & Market (7 routes — $0.001-$0.04 USDC)
+# Onchain & Market (12 routes — $0.001-$0.04 USDC)
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-market-odds
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/defi-yield-tvl
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/solana-wallet-intel
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ens-basename-resolve
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/evm-tx-receipt-decode
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/token-risk-verdict
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/evm-wallet-gas-intel
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/crypto-funding-pulse
@@ -26,7 +31,9 @@ curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/fx
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ai-mcp-intel
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr-corporate-signals
 
-# Web & Data Enrichment (8 routes — $0.002-$0.03 USDC)
+# Web & Data Enrichment (10 routes — $0.002-$0.03 USDC)
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/web-batch-extract
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/tech-research-search
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/email-verify
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/weather-alerts
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/domain-whois-rdap
@@ -36,7 +43,9 @@ curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ro
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/http-headers-audit
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/saas-pricing
 
-# AI Security & Guardrails (7 routes — <1ms pure edge CPU)
+# AI Security & Guardrails (9 routes)
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/osv-vuln-lookup
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ip-asn-threat-intel
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prompt-injection-scan
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/pii-secret-redact
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/sql-safety-lint
@@ -45,7 +54,8 @@ curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ur
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/mcp-config-audit
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/regex-redos-audit
 
-# Dev & Compliance (7 routes)
+# Dev & Compliance (8 routes)
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/github-release-pulse
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/sec-ofac-compliance
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/json-repair-validate
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/cron-schedule-explain
@@ -55,7 +65,7 @@ curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/pa
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/dependency-manifest-audit
 ```
 
-Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the free read-only tools `list_gateway_capabilities` (full 29-API pricing & schema catalog) and `webin_free_sample` (all 29 dataset slugs):
+Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the free read-only tools `list_gateway_capabilities` (full 39-API pricing & schema catalog) and `webin_free_sample` (all 39 dataset slugs):
 
 ```json
 {
@@ -68,17 +78,27 @@ Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the fr
 }
 ```
 
-## All 29 Paid x402 Endpoints & 17 Grade-A MCP Tools (USDC on Base)
+## All 39 Paid x402 Endpoints & 19 Grade-A MCP Tools (USDC on Base)
 
 | Paid REST Route (`GET` & `POST`) | MCP Tool | Price (USDC) | Atomic Units | Description |
 | :--- | :--- | :---: | :---: | :--- |
+| `/v1/ens-basename-resolve` | `webin_defi_prediction_intel` (`mode:"ens_basename"`) | `$0.001` | `1000` | Forward & reverse resolution for `.eth` ENS names, `.base.eth` Basenames & `0x` addresses (incl. Base L2ReverseRegistrar) |
 | `/v1/crypto-news-digest` | `realtime_market_onchain_intel` (`mode:"crypto_news"`) | `$0.001` | `1000` | Live deduplicated CoinTelegraph, CoinDesk & Google News RSS digest with bullish/bearish/neutral sentiment tagging |
+| `/v1/solana-wallet-intel` | `webin_defi_prediction_intel` (`mode:"solana_wallet"`) | `$0.002` | `2000` | Live Solana Mainnet public RPC SOL balance, USDC/USDT & top SPL holdings, recent tx signatures & cluster epoch health |
+| `/v1/osv-vuln-lookup` | `webin_research_osv_infra_intel` (`mode:"osv_vuln"`) | `$0.002` | `2000` | Live Google OSV.dev CVE/GHSA vulnerability lookup for `npm`, `PyPI`, `Go`, `crates.io` & `Maven` with severity & upgrade advice |
+| `/v1/ip-asn-threat-intel` | `webin_research_osv_infra_intel` (`mode:"ip_asn_intel"`) | `$0.002` | `2000` | Live IPv4/IPv6 ASN, BGP prefix, RIR, geo, deterministic bogon/RFC1918 & cloud-hosting classification (RIPEstat + ipwho.is) |
+| `/v1/evm-tx-receipt-decode` | `webin_defi_prediction_intel` (`mode:"evm_tx_decode"`) | `$0.002` | `2000` | Live Base/Ethereum/Arbitrum tx + receipt decoder: status, gas/L1 fee, 4-byte OpenChain selector & ERC-20/EIP-3009 logs |
+| `/v1/github-release-pulse` | `webin_research_osv_infra_intel` (`mode:"github_releases"`) | `$0.002` | `2000` | Live GitHub release cadence, tags, asset downloads, prerelease & breaking-change/security signals with Atom feed fallback |
 | `/v1/email-verify` | `live_web_verify_and_lookup` (`mode:"email_verify"`) | `$0.002` | `2000` | RFC 5322 syntax, 320+ disposable blocklist, role/typo detection & live Cloudflare DoH MX/SPF/DMARC deliverability score |
 | `/v1/evm-wallet-gas-intel` | `realtime_market_onchain_intel` (`mode:"evm_gas"`) | `$0.002` | `2000` | Batched Base/Ethereum/Arbitrum JSON-RPC EIP-1559 gas oracle + optional wallet ETH/USDC balance, nonce & contract/proxy check |
 | `/v1/weather-alerts` | `live_web_verify_and_lookup` (`mode:"weather_alerts"`) | `$0.002` | `2000` | Open-Meteo global geocoding + 7-day forecast + live NOAA/NWS active severe weather alerts for US coordinates |
 | `/v1/fx-stablecoin-rates` | `realtime_market_onchain_intel` (`mode:"fx_stablecoin"`) | `$0.002` | `2000` | Live 160+ fiat FX rates (Open ER-API / Frankfurter) + DefiLlama USD stablecoin peg deviation check in bps |
 | `/v1/url-to-markdown` | `url_to_clean_markdown` | `$0.002` | `2000` | SSRF-guarded live public URL to clean agent-ready Markdown, metadata, token estimate & top links |
+| `/v1/defi-yield-tvl` | `webin_defi_prediction_intel` (`mode:"defi_yield"`) | `$0.003` | `3000` | Live DefiLlama risk-filtered DeFi yields & protocol TVL by chain, protocol, `stablecoinOnly` & `minTvl` with IL risk tier |
+| `/v1/tech-research-search` | `webin_research_osv_infra_intel` (`mode:"tech_research"`) | `$0.003` | `3000` | Keyless multi-source research meta-search combining Hacker News Algolia, arXiv (HF/CrossRef fallback) & Wikipedia |
 | `/v1/crypto-funding-pulse` | `realtime_market_onchain_intel` (`mode:"funding_pulse"`) | `$0.003` | `3000` | Hyperliquid + OKX perpetual funding rates, cross-venue APR arb spread & Alternative.me Crypto Fear & Greed Index |
+| `/v1/web-batch-extract` | `webin_research_osv_infra_intel` (`mode:"web_batch_extract"`) | `$0.005` | `5000` | SSRF-safe parallel extraction of 1–5 public URLs into clean agent-ready Markdown, metadata, links & JSON-LD (4x cheaper) |
+| `/v1/prediction-market-odds` | `webin_defi_prediction_intel` (`mode:"prediction_odds"`) | `$0.005` | `5000` | Live cross-market consensus probability, spread, volume & liquidity across Polymarket Gamma, Kalshi v2 & Manifold |
 | `/v1/token-risk-verdict` | `realtime_market_onchain_intel` (`mode:"token_risk"`) | `$0.005` | `5000` | Live Base/ETH/BSC/Arb/Solana token risk verdict combining DexScreener liquidity/FDV + GoPlus honeypot/tax audit (`0–100`) |
 | `/v1/domain-whois-rdap` | `live_web_verify_and_lookup` (`mode:"domain_rdap"`) | `$0.005` | `5000` | Authoritative IANA/TLD RDAP WHOIS + Cloudflare DoH NS/A/AAAA: registrar, creation/expiry dates, domain age & availability |
 | `/v1/sec-ofac-compliance` | `live_web_verify_and_lookup` (`mode:"sec_ofac"`) | `$0.005` | `5000` | Live SEC EDGAR EFTS corporate filings & enforcement search + OFAC SDN crypto-wallet & sanctioned-entity compliance screening |
@@ -102,13 +122,13 @@ Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the fr
 | `/v1/saas-pricing` | `saas_pricing_changelog_monitor` | `$0.03` | `30000` | Full SaaS pricing tiers, usage metrics, changelogs & SHA-256 JSON drift diffs |
 | `/v1/kr-corporate-signals` | `kr_corporate_public_signals` | `$0.04` | `40000` | Bilingual EN/KO Korea corporate profiles, KRX disclosures, 4Y financials, KRX directory search & OpenDART/KOSPI signals |
 
-Plus 2 FREE MCP tools (`list_gateway_capabilities` & `webin_free_sample`), 29 FREE REST preview routes (`/v1/preview/*`), and free discovery manifests (`/.well-known/x402`, `/.well-known/x402.json`, `/.well-known/mcp.json`, `/.well-known/agent.json`, `/llms.txt`, `/server.json`, `/openapi.json`).
+Plus 2 FREE MCP tools (`list_gateway_capabilities` & `webin_free_sample`), 39 FREE REST preview routes (`/v1/preview/*`), and free discovery manifests (`/.well-known/x402`, `/.well-known/x402.json`, `/.well-known/mcp.json`, `/.well-known/agent.json`, `/llms.txt`, `/server.json`, `/openapi.json`).
 
 ## x402 v2 Payment & Bazaar Discovery Flow
 
-1. Crawlers & agents discover all 29 endpoints via `GET /.well-known/x402` (v1 flat resource array), `GET /openapi.json` (`x-payment-info` + `info.x-guidance`), `GET /.well-known/x402.json`, or free MCP tool `list_gateway_capabilities`.
+1. Crawlers & agents discover all 39 endpoints via `GET /.well-known/x402` (v1 flat resource array), `GET /openapi.json` (`x-payment-info` + `info.x-guidance`), `GET /.well-known/x402.json`, or free MCP tool `list_gateway_capabilities`.
 2. Agents test live output via `GET /v1/preview/*` or MCP tool `webin_free_sample` (free, HTTP `200`).
-3. Calling any of the 29 paid REST routes or 15 paid MCP tools without payment returns `HTTP 402 Payment Required` with Base64-encoded `PAYMENT-REQUIRED` containing branded `resource.{serviceName, tags, iconUrl}`, Base Mainnet (`eip155:8453`) USDC terms (`1000`–`40000` atomic units), and Coinbase Bazaar Draft 2020-12 `extensions.bazaar.{info, schema}`.
+3. Calling any of the 39 paid REST routes or 17 paid MCP tools without payment returns `HTTP 402 Payment Required` with Base64-encoded `PAYMENT-REQUIRED` containing branded `resource.{serviceName, tags, iconUrl}`, Base Mainnet (`eip155:8453`) USDC terms (`1000`–`40000` atomic units), and Coinbase Bazaar Draft 2020-12 `extensions.bazaar.{info, schema}`.
 4. Agent signs an EIP-3009 `transferWithAuthorization` payload and retries with `PAYMENT-SIGNATURE: <Base64 JSON>` (or MCP `params._meta["x402/payment"]`).
 5. Gateway verifies via facilitator (`verify -> execute -> settle`, preserving `paymentPayload.resource` and `extensions`), executes the live tool (invalid inputs or SSRF rejections return HTTP `400` and are never settled), settles on-chain, and returns `200 OK` with Base64-encoded `PAYMENT-RESPONSE` receipt header.
 
