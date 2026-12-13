@@ -29,7 +29,7 @@ async function forward(rawLine) {
   const headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json, text/event-stream',
-    'User-Agent': 'webin-x402-mcp-stdio/2.0.0',
+    'User-Agent': 'webin-x402-mcp-stdio/2.2.1',
   };
   if (PAYMENT_SIG) {
     headers['PAYMENT-SIGNATURE'] = PAYMENT_SIG;

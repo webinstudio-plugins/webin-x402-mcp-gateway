@@ -1,18 +1,23 @@
 {
   "name": "webinstudio-x402-mcp-gateway",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "type": "module",
-  "description": "Cloudflare Workers & Node.js x402 (USDC on Base) Paid MCP Server & REST API Gateway by Webin Studio",
+  "description": "Webin Studio x402 Paid MCP Intelligence Gateway (Base Mainnet USDC, 9 MCP tools, 8 free live previews, <1ms prompt injection firewall) \u2014 Streamable HTTP & Stdio bridge.",
   "author": "Webin Studio <support@webinstudio.co.kr>",
-  "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/",
-  "license": "MIT",
-  "main": "src/worker.js",
-  "scripts": {
-    "dev:node": "node src/server.js",
-    "test": "node --test test/worker.test.mjs",
-    "deploy": "wrangler deploy"
+  "homepage": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webinstudio-plugins/webin-x402-mcp-gateway.git"
   },
-  "dependencies": {
-    "cheerio": "^1.0.0"
+  "license": "MIT",
+  "bin": {
+    "webin-x402-mcp-gateway": "bin/mcp-stdio.mjs"
+  },
+  "scripts": {
+    "start": "node bin/mcp-stdio.mjs",
+    "test": "node --test test/stdio.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
