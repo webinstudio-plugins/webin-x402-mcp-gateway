@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Webin Studio x402 Paid MCP & Intelligence API",
-    "version": "2.3.0",
-    "summary": "AI-agent native B2B intelligence, <1ms edge security guardrails & high-frequency micro-utility endpoints with 10 free live previews, 12 MCP tools, and x402 v2 (USDC on Base, eip155:8453) MCP Streamable HTTP.",
-    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 10 paid x402 v2 tools ($0.005-$0.04 Base Mainnet USDC), 10 free live preview endpoints, and 2 free MCP discovery/preview tools (`list_gateway_capabilities`, `webin_free_sample`): <1ms URL Phishing & SSRF Safety Check ($0.005), <1ms LLM JSON Repair & Validator ($0.005), <3ms Prompt Injection & Unicode Tag Firewall ($0.005), SSRF-guarded URL-to-Clean-Markdown ($0.005), GitHub Repo Due Diligence ($0.01), Domain DNS/Email/Web Security Audit ($0.01), Package OSV.dev Risk Brief ($0.01), 450+ AI Model Prices + MCP Registry + OSV CVEs ($0.02), SaaS Pricing & Changelog Drift ($0.03), and Bilingual Korea KRX Corporate Signals ($0.04).",
+    "version": "2.3.1",
+    "summary": "AI-agent native B2B intelligence, <1ms edge security guardrails & high-frequency micro-utility endpoints with 10 paid Base Mainnet USDC endpoints, 10 free previews, and 12 MCP tools (x402 v2, eip155:8453).",
+    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 10 paid Base Mainnet USDC endpoints ($0.005-$0.04/call), 10 free previews, and 12 MCP tools (including free `list_gateway_capabilities` & `webin_free_sample`): <1ms Prompt Injection & Unicode Tag Firewall ($0.005), <1ms URL Phishing & SSRF Safety Check ($0.005), <1ms LLM JSON Repair & Validator ($0.005), SSRF-guarded URL-to-Clean-Markdown ($0.005), GitHub Repo Due Diligence ($0.01), Domain DNS/Email/Web Security Audit ($0.01), Single-Package OSV.dev Risk Brief ($0.01), Macro AI Model Pricing & MCP Ecosystem Advisories ($0.02), SaaS Pricing & Changelog Drift ($0.03), and Bilingual Korea KRX Corporate Signals ($0.04).",
     "contact": {
       "name": "Webin Studio Support",
       "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
@@ -226,7 +226,7 @@
         "tags": ["Free Live Previews"],
         "operationId": "previewPromptInjectionScan",
         "summary": "FREE deterministic live audit on built-in trojan AGENTS.md sample or first 500 chars of ?text= + x402 upgrade block",
-        "description": "Zero-friction <3ms edge-CPU firewall preview (no payment or API key required). Decodes hidden Unicode Tags, detects BiDi overrides, prompt overrides, shell exfil, masked secrets & sandbox bypass flags.",
+        "description": "Zero-friction <1ms edge-CPU firewall preview (no payment or API key required). Decodes hidden Unicode Tags, detects BiDi overrides, prompt overrides, shell exfil, masked secrets & sandbox bypass flags.",
         "parameters": [
           { "name": "text", "in": "query", "required": false, "schema": { "type": "string", "maxLength": 500 } },
           { "name": "filename", "in": "query", "required": false, "schema": { "type": "string" } },
@@ -450,15 +450,12 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "additionalProperties": true,
                 "properties": {
-                  "tickers": { "type": "array", "items": { "type": "string" }, "default": ["005930", "000660"] },
+                  "tickers": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{6}$" }, "default": ["005930", "000660"] },
                   "includeMarketOverview": { "type": "boolean", "default": true },
-                  "includeKrxRegistry": { "type": "boolean", "default": false },
                   "registryKeyword": { "type": "string", "default": "" },
-                  "includeDartTodayRss": { "type": "boolean", "default": true },
-                  "includeKrTechSignals": { "type": "boolean", "default": true },
-                  "disclosuresPerTicker": { "type": "integer", "default": 5 },
-                  "newsPerTicker": { "type": "integer", "default": 3 }
+                  "disclosuresPerTicker": { "type": "integer", "minimum": 1, "maximum": 20, "default": 5 }
                 }
               }
             }
@@ -478,7 +475,7 @@
       "post": {
         "tags": ["Paid Intelligence"],
         "operationId": "extractAiModelAndMcpSecurityIntel",
-        "summary": "Aggregate 450+ live AI model prices, MCP Registry & OSV.dev CVEs ($0.02 USDC)",
+        "summary": "Macro AI model pricing/release benchmarks & ecosystem-wide MCP security advisories ($0.02 USDC)",
         "x-x402-pricing": {
           "scheme": "exact",
           "network": "eip155:8453",
@@ -495,17 +492,12 @@
             "application/json": {
               "schema": {
                 "type": "object",
+                "additionalProperties": true,
                 "properties": {
-                  "includeModelPricing": { "type": "boolean", "default": true },
-                  "providerFilter": { "type": "array", "items": { "type": "string" } },
-                  "minContextLength": { "type": "integer", "default": 0 },
-                  "maxPromptUsdPer1M": { "type": ["number", "null"], "default": null },
-                  "topModelsLimit": { "type": "integer", "default": 15 },
+                  "providerFilter": { "type": "array", "items": { "type": "string" }, "default": [] },
+                  "topModelsLimit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 15 },
                   "includeMcpEcosystem": { "type": "boolean", "default": true },
-                  "mcpServersLimit": { "type": "integer", "default": 10 },
-                  "includeSecurityAudit": { "type": "boolean", "default": true },
-                  "includeHuggingFaceTrending": { "type": "boolean", "default": true },
-                  "huggingFaceLimit": { "type": "integer", "default": 8 }
+                  "includeSecurityAudit": { "type": "boolean", "default": true }
                 }
               }
             }
@@ -725,7 +717,7 @@
       "post": {
         "tags": ["Paid Intelligence"],
         "operationId": "scanPromptInjectionUnicode",
-        "summary": "Deterministic <3ms Prompt Injection, Unicode Tag Block decoder & secret-masking firewall ($0.005 USDC)",
+        "summary": "Deterministic <1ms Prompt Injection, Unicode Tag Block decoder & secret-masking firewall ($0.005 USDC)",
         "x-x402-pricing": {
           "scheme": "exact",
           "network": "eip155:8453",

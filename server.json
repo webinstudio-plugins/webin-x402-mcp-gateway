@@ -3,7 +3,7 @@
   "name": "kr.co.webinstudio/x402-intelligence-gateway",
   "title": "Webin Studio x402 Intelligence MCP Gateway",
   "description": "Free catalog/previews + 10 Base USDC x402 agent security, JSON repair, URL & market intel APIs.",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "websiteUrl": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "remotes": [
     {

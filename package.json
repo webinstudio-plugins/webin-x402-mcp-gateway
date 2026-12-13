@@ -1,8 +1,8 @@
 {
   "name": "webinstudio-x402-mcp-gateway",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "type": "module",
-  "description": "Webin Studio x402 Paid MCP Intelligence Gateway (Base Mainnet USDC, 12 MCP tools, 10 free live previews, <1ms URL SSRF & JSON repair utilities) — Streamable HTTP & Stdio bridge.",
+  "description": "Webin Studio x402 Paid MCP Intelligence Gateway (Base Mainnet USDC, 10 paid endpoints, 10 free previews, 12 MCP tools) — Streamable HTTP & Stdio bridge.",
   "author": "Webin Studio <support@webinstudio.co.kr>",
   "homepage": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
   "repository": {
