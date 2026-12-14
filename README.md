@@ -14,6 +14,24 @@ Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable
 - **Facilitator:** PayAI (`https://facilitator.payai.network`, `verify -> execute -> settle`, real on-chain Base Mainnet USDC settlements verified!)
 - **Base Mainnet USDC `payTo`:** `0xbcb931f98f736bda1896644d34be817cdde63887`
 
+## Subscribe via Credit Card (RapidAPI Hub 5 Verticals · Polar `$19/mo` · MCPize `$9-$79/mo`) or Base USDC (`x402`)
+
+Choose your preferred billing rail — **standard credit card** on RapidAPI Hub / Polar / MCPize, or **zero-signup pay-per-call `x402` Base Mainnet USDC** — backed by the same `$0/mo` zero-cold-start Cloudflare Workers edge gateway (`v2.8.0`, `41` paid APIs · `41` free previews):
+
+| Rail / Live Storefront | Pricing Plans | Live Playgrounds & Endpoints | Link |
+| :--- | :---: | :--- | :--- |
+| **RapidAPI Hub #1: Prediction Market Arbitrage & Perp Funding** | `$0 / $19 / $79 / $199` | Polymarket × Kalshi × Manifold arb + Hyperliquid/OKX funding · [Live Arb Radar](https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/prediction-market-arbitrage-perp-funding) |
+| **RapidAPI Hub #2: Korea KRX KOSCOM & Asia Financial Intel** | `$0 / $29 / $99 / $249` | Bilingual EN/KO 2,700+ KOSPI/KOSDAQ financials & disclosures + FX/stablecoins + SEC/OFAC | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/korea-krx-koscom-asia-financial-intel) |
+| **RapidAPI Hub #3: AI Agent Security & Prompt Firewall** | `$0 / $15 / $49 / $149` | `<2ms` prompt injection, `U+E0000` Unicode tag decoder, 38+ secret/PII DLP, SSRF, SQL, JWT, MCP & ReDoS · [Live Firewall Playground](https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/ai-agent-security-prompt-firewall) |
+| **RapidAPI Hub #4: DeFi Token Risk & Multi-Chain RPC Intel** | `$0 / $19 / $59 / $149` | DexScreener + GoPlus honeypot verdicts, DefiLlama yields, Base/ETH/Arb/Solana RPC, ENS/Basenames & tx decode | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/defi-token-risk-multi-chain-rpc-intel) |
+| **RapidAPI Hub #5: Agent Web Extractor, Email & Domain Intel** | `$0 / $9 / $29 / $79` | Schema-driven webpage JSON/prices/tables, batch Markdown, email MX/SPF/DMARC, RDAP WHOIS, IP/ASN & OSV CVE | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/agent-web-extractor-email-domain-intel) |
+| **Polar.sh Direct All-41 Pro API Key (Card)** | **`$19/mo`** flat | Unlimited access to **all 41 APIs** via `X-Webin-Api-Key: WEBIN_API_...` | [**Get $19/mo Pro Key →**](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K) |
+| **MCPize Managed MCP Storefront (`v2.8.0`, 21 Tools)** | **`$0 / $9 / $29 / $79/mo`** | 1-click Claude Desktop / Cursor / Windsurf install (Stripe Card + Base USDC) | [**Install on MCPize →**](https://mcpize.com/mcp/webin-intelligence-security-suite) |
+| **API.market Seller Store (REST + Native MCP)** | Free & Pro tiers | All 5 verticals syndicated for REST + Native MCP clients (`IN_REVIEW`) | [**View API.market Store →**](https://api.market/store/webinstudio) |
+| **x402 v2 Direct Pay-Per-Call (Base Mainnet USDC)** | **`$0.001–$0.04` / call** | Autonomous zero-account `HTTP 402` (`eip155:8453`) · [41-API Playground](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/) | `POST /v1/*` or `POST /mcp` |
+
+**Zero-Signup Interactive Browser Playgrounds:** [Live Polymarket × Kalshi Arb Radar (`arbitrage.html`)](https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html) · [Live `<2ms` LLM Guardrail Firewall (`guardrail.html`)](https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html) · [100% Local AI Config & Secret Scanner (`scanner.html`)](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html)
+
 ## Try Any of the 41 Live Previews for Free (No Wallet or API Key Required)
 
 ```bash
