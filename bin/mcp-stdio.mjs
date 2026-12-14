@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 /**
- * Webin Studio x402 Intelligence MCP Gateway (v2.7.0) ??Stdio-to-Streamable-HTTP Bridge
+ * Webin Studio x402 Intelligence MCP Gateway (v2.8.0) ??Stdio-to-Streamable-HTTP Bridge
  * Zero dependencies (Node 20+). Proxies local MCP clients (Claude Desktop, Cursor,
  * VS Code, Glama Inspector) to Webin Studio's live Cloudflare Workers MCP server
- * (39 paid Base Mainnet USDC endpoints, 39 free previews, 19 Grade-A read-only MCP tools).
+ * (41 paid Base Mainnet USDC endpoints, 39 free previews, 19 Grade-A read-only MCP tools).
  */
 import readline from 'node:readline';
 
-const BRIDGE_VERSION = '2.7.0';
+const BRIDGE_VERSION = '2.8.0';
 const ENDPOINT = process.env.WEBIN_MCP_URL || 'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp';
 const PAYMENT_SIG = process.env.X402_PAYMENT_SIGNATURE || '';
 const BASE_NETWORK = 'eip155:8453';
 const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 
 const V260_INSTRUCTIONS = [
-  'Webin Studio x402 Paid MCP Intelligence Gateway (v2.7.0) exposes 19 Grade-A read-only MCP tools (2 FREE + 17 paid) backing 39 paid Base Mainnet USDC (x402 v2, eip155:8453) REST APIs ($0.001-$0.04/call) and 39 free live previews.',
+  'Webin Studio x402 Paid MCP Intelligence Gateway (v2.8.0) exposes 19 Grade-A read-only MCP tools (2 FREE + 17 paid) backing 41 paid Base Mainnet USDC (x402 v2, eip155:8453) REST APIs ($0.001-$0.04/call) and 39 free live previews.',
   '1) FREE TOOLS (zero wallet or API key): Call `list_gateway_capabilities` for the full 39-API catalog, USDC prices, free preview URLs, and JSON schemas. Call `webin_free_sample` to preview any of the 39 datasets before paying.',
   '2) DEFI, PREDICTION MARKETS, MULTI-CHAIN & WEB RESEARCH ($0.001-$0.005 REST / $0.005 MCP routers): `webin_defi_prediction_intel` (mode="prediction_odds" | "defi_yield" | "solana_wallet" | "ens_basename" | "evm_tx_decode" backing /v1/prediction-market-odds, /v1/defi-yield-tvl, /v1/solana-wallet-intel, /v1/ens-basename-resolve, /v1/evm-tx-receipt-decode) and `webin_research_osv_infra_intel` (mode="web_batch_extract" | "tech_research" | "osv_vuln" | "ip_asn_intel" | "github_releases" backing /v1/web-batch-extract, /v1/tech-research-search, /v1/osv-vuln-lookup, /v1/ip-asn-threat-intel, /v1/github-release-pulse).',
   '3) REAL-TIME ONCHAIN, MARKET & VERIFICATION ($0.001-$0.005 REST / $0.005 MCP routers): `realtime_market_onchain_intel` (mode="token_risk" | "evm_gas" | "funding_pulse" | "crypto_news" | "fx_stablecoin" backing /v1/token-risk-verdict, /v1/evm-wallet-gas-intel, /v1/crypto-funding-pulse, /v1/crypto-news-digest, /v1/fx-stablecoin-rates) and `live_web_verify_and_lookup` (mode="email_verify" | "weather_alerts" | "domain_rdap" | "sec_ofac" backing /v1/email-verify, /v1/weather-alerts, /v1/domain-whois-rdap, /v1/sec-ofac-compliance).',
@@ -34,6 +34,8 @@ const DATASET_ENUM_V260 = [
   'ens-basename-resolve',
   'evm-tx-receipt-decode',
   'github-release-pulse',
+  'guardrail-batch',
+  'structured-web-extract',
   'token-risk-verdict',
   'email-verify',
   'evm-wallet-gas-intel',
@@ -68,7 +70,7 @@ const DATASET_ENUM_V260 = [
 const V260_TOOL_PATCHES = {
   list_gateway_capabilities: {
     description:
-      'Returns a free structured discovery catalog of all 39 paid x402 APIs, Base Mainnet USDC pricing ($0.001-$0.04/call), free preview URLs, edge latency tiers, and JSON input schemas (zero wallet or payment required). Use first to discover endpoints or filter by category or maxPriceUsd.',
+      'Returns a free structured discovery catalog of all 41 paid x402 APIs, Base Mainnet USDC pricing ($0.001-$0.04/call), free preview URLs, edge latency tiers, and JSON input schemas (zero wallet or payment required). Use first to discover endpoints or filter by category or maxPriceUsd.',
   },
   webin_free_sample: {
     description:

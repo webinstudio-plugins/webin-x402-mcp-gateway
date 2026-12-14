@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.webinstudio-plugins/x402-intelligence-gateway",
   "title": "Webin Studio x402 Intelligence MCP Gateway",
-  "description": "39 APIs: Polymarket arb, KRX, DeFi & AI guardrails ($19/mo Card, $9/mo MCPize, or Base USDC x402).",
+  "description": "41 APIs: LLM Guardrail Batch, Web Extract, Polymarket Arb, KRX & DeFi ($19/mo Card or Base USDC).",
   "repository": {
     "url": "https://github.com/webinstudio-plugins/webin-x402-mcp-gateway",
     "source": "github"
   },
-  "version": "2.7.0",
+  "version": "2.8.0",
   "websiteUrl": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "remotes": [
     {

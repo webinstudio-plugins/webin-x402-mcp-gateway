@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Webin Studio x402 Paid MCP & Intelligence API",
-    "version": "2.7.0",
-    "summary": "AI-agent native real-time DeFi, prediction markets, multi-chain onchain, batch web extraction, research, OSV CVE, IP/ASN, compliance & <1ms AI security guardrail APIs with 39 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 39 free previews, and 19 Grade-A MCP tools (x402 v2, eip155:8453).",
-    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 39 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 39 free live previews, full Coinbase Bazaar Draft 2020-12 discovery schemas, and 19 Grade-A MCP tools covering SSRF-safe parallel web batch extraction (1-5 URLs), Polymarket/Kalshi v2/Manifold prediction market odds, DefiLlama DeFi yields & TVL, Solana wallet/SPL RPC intel, Hacker News/arXiv/Wikipedia tech research meta-search, Google OSV.dev CVE lookup, IPv4/IPv6 ASN/bogon/cloud threat intel, .eth/.base.eth ENS & Basename resolution, Base/ETH/Arbitrum tx & receipt decoding, GitHub release cadence pulse, plus all 29 v2.5.0 onchain, market, verification, compliance & <1ms edge AI security guardrails.",
+    "version": "2.8.0",
+    "summary": "AI-agent native real-time DeFi, prediction market arbitrage, multi-chain onchain, structured & batch web extraction, research, OSV CVE, IP/ASN, compliance & <2ms atomic AI security guardrail APIs with 41 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 41 free previews, and 19 Grade-A MCP tools (x402 v2, eip155:8453).",
+    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 41 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 41 free live previews, full Coinbase Bazaar Draft 2020-12 discovery schemas, and 19 Grade-A MCP tools covering atomic <2ms LLM Guardrail Batch middleware (Prompt Injection + Unicode Tag Decoder + 38+ Secrets/PII + URL SSRF + SQL Lint), schema-driven Structured Webpage JSON & Price Extraction, SSRF-safe parallel web batch extraction (1-5 URLs), Polymarket/Kalshi v2/Manifold prediction market arbitrage & odds, DefiLlama DeFi yields & TVL, Solana wallet/SPL RPC intel, Hacker News/arXiv/Wikipedia tech research meta-search, Google OSV.dev CVE lookup, IPv4/IPv6 ASN/bogon/cloud threat intel, .eth/.base.eth ENS & Basename resolution, Base/ETH/Arbitrum tx & receipt decoding, GitHub release cadence pulse, plus all 29 v2.5.0 onchain, market, verification, compliance & <1ms edge AI security guardrails. Also supports Polar.sh $19/mo Pro API Keys (X-Webin-Api-Key: WEBIN_API_...) and RapidAPI Hub (X-RapidAPI-Proxy-Secret).",
     "contact": {
       "name": "Webin Studio Support",
       "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
@@ -14,7 +14,7 @@
       "name": "MIT",
       "url": "https://opensource.org/licenses/MIT"
     },
-    "x-guidance": "Base URL: https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev. Payment protocol: x402 v2 exact EIP-3009 USDC on Base Mainnet (eip155:8453, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xbcb931f98f736bda1896644d34be817cdde63887). Prices range from $0.001 to $0.04 USDC/call; all 39 paid routes support BOTH GET (query params) and POST (JSON body) and emit valid Coinbase Bazaar Draft 2020-12 extensions on HTTP 402. Free discovery & samples (no payment or API key): GET /v1/preview/* (all 39 datasets), GET /.well-known/x402, GET /.well-known/x402.json, GET /llms.txt, and Streamable HTTP MCP at POST /mcp (19 read-only tools including free list_gateway_capabilities and webin_free_sample). Settlement strictly follows verify -> execute -> settle: HTTP 400 validation errors and upstream failures are never settled."
+    "x-guidance": "Base URL: https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev. Payment protocol: x402 v2 exact EIP-3009 USDC on Base Mainnet (eip155:8453, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xbcb931f98f736bda1896644d34be817cdde63887), or Polar $19/mo Pro API Key (X-Webin-Api-Key: WEBIN_API_...) or RapidAPI Hub (X-RapidAPI-Proxy-Secret). Prices range from $0.001 to $0.04 USDC/call; all 41 paid routes support BOTH GET (query params) and POST (JSON body) and emit valid Coinbase Bazaar Draft 2020-12 extensions on HTTP 402. Free discovery & samples (no payment or API key): GET /v1/preview/* (all 41 datasets), GET /.well-known/x402, GET /.well-known/x402.json, GET /llms.txt, and Streamable HTTP MCP at POST /mcp (19 read-only tools including free list_gateway_capabilities and webin_free_sample). Settlement strictly follows verify -> execute -> settle: HTTP 400 validation errors and upstream failures are never settled."
   },
   "servers": [
     {
@@ -8134,6 +8134,500 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "amount": "2000",
           "priceUsd": 0.002
+        }
+      }
+    },
+    "/v1/preview/guardrail-batch": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "guardrailBatchPreview",
+        "summary": "Free live preview: Atomic <2ms LLM Guardrail Batch (Prompt Injection + Unicode Tag + 38+ Secrets/PII + SSRF + SQL)",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 and Polar Pro upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "post": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "guardrailBatchPreviewPost",
+        "summary": "Free live preview (POST custom 600-char payload): Atomic <2ms LLM Guardrail Batch",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "sql": {
+                    "type": "string"
+                  },
+                  "urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "strict": {
+                    "type": "boolean",
+                    "default": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/guardrail-batch": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "guardrailBatchPost",
+        "summary": "Atomic <2ms LLM Guardrail Middleware: Prompt Injection + Unicode Tag Decoder + PII/38+ Secret Redactor + URL SSRF + optional SQL Lint ($0.01 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "maxLength": 204800
+                  },
+                  "sql": {
+                    "type": "string",
+                    "maxLength": 102400
+                  },
+                  "urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 10
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "secrets_only",
+                      "pii_only"
+                    ],
+                    "default": "all"
+                  },
+                  "placeholderStyle": {
+                    "type": "string",
+                    "enum": [
+                      "typed",
+                      "masked"
+                    ],
+                    "default": "typed"
+                  },
+                  "strict": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "dialect": {
+                    "type": "string",
+                    "enum": [
+                      "postgres",
+                      "mysql",
+                      "sqlite",
+                      "ansi"
+                    ],
+                    "default": "postgres"
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unified guardrail verdict (ALLOW|REDACT|BLOCK), riskScore, grade, sanitizedText & per-check results",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or oversized input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "10000",
+          "priceUsd": 0.01
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "guardrailBatchGet",
+        "summary": "Atomic <2ms LLM Guardrail Middleware ($0.01 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sql",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "urls",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unified guardrail verdict (ALLOW|REDACT|BLOCK), riskScore, grade, sanitizedText & per-check results",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or oversized input (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "10000",
+          "priceUsd": 0.01
+        }
+      }
+    },
+    "/v1/preview/structured-web-extract": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "structuredWebExtractPreview",
+        "summary": "Free live preview: Structured webpage JSON, prices, tables, headings, contacts & custom fields extraction",
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 and Polar Pro upgrade block",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/structured-web-extract": {
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "structuredWebExtractPost",
+        "summary": "SSRF-safe deterministic structured webpage JSON extractor: OpenGraph, JSON-LD, prices, typed tables, headings, contacts & custom fields ($0.005 USDC)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 25
+                  },
+                  "extractTables": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "extractPrices": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "extractLinks": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "maxChars": {
+                    "type": "integer",
+                    "minimum": 200,
+                    "maximum": 20000,
+                    "default": 4000
+                  }
+                },
+                "required": [
+                  "url"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic structured webpage JSON with pricesDetected[], tables[], headings[], contacts, requestedFields & cleanMarkdownExcerpt",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or SSRF-blocked URL (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
+        }
+      },
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "structuredWebExtractGet",
+        "summary": "SSRF-safe deterministic structured webpage JSON extractor ($0.005 USDC) (via GET query params)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PaymentSignatureHeader"
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "extractTables",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "extractPrices",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "extractLinks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deterministic structured webpage JSON with pricesDetected[], tables[], headings[], contacts, requestedFields & cleanMarkdownExcerpt",
+            "headers": {
+              "PAYMENT-RESPONSE": {
+                "$ref": "#/components/headers/PaymentResponse"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or SSRF-blocked URL (not charged)"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-x402-pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "amount": "5000",
+          "priceUsd": 0.005
         }
       }
     }

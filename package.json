@@ -1,6 +1,6 @@
 {
   "name": "webinstudio-x402-mcp-gateway",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "type": "module",
   "description": "Webin Studio x402 Paid MCP Intelligence Gateway (Base Mainnet USDC, 39 paid endpoints, 39 free previews, 19 Grade-A MCP tools, Coinbase Bazaar Draft 2020-12 compliant) \u2014 Streamable HTTP & Stdio bridge.",
   "author": "Webin Studio <support@webinstudio.co.kr>",
