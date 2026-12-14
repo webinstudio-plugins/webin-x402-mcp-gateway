@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-14T07:14:59.721Z",
+  "treasuryPublishDate": "2026-12-09",
+  "sources": [
+    "US Treasury OFAC Specially Designated Nationals (SDN) List",
+    "US Treasury OFAC Consolidated Sanctions List (Non-SDN)"
+  ],
+  "totalUniqueEntries": 20028,
+  "sdnPrimaryCount": 19635,
+  "consolidatedPrimaryCount": 486,
+  "totalAliasesIndexed": 21342,
+  "totalAddressesIndexed": 22636,
+  "totalSanctionedWallets": 1063,
+  "entitiesWithWallets": 114,
+  "walletsByCurrency": {
+    "XBT": 531,
+    "TRX": 273,
+    "ETH": 123,
+    "USDT": 86,
+    "LTC": 13,
+    "XMR": 11,
+    "BCH": 6,
+    "DASH": 5,
+    "ZEC": 4,
+    "SOL": 4,
+    "DOGE": 2,
+    "BTG": 1,
+    "BSV": 1,
+    "XVG": 1,
+    "XRP": 1,
+    "BNB": 1
+  },
+  "typeCounts": {
+    "entity": 10424,
+    "individual": 7698,
+    "vessel": 1564,
+    "aircraft": 342
+  },
+  "topPrograms": [
+    {
+      "program": "RUSSIA-EO14024",
+      "count": 6354
+    },
+    {
+      "program": "SDGT",
+      "count": 3416
+    },
+    {
+      "program": "IFSR",
+      "count": 1623
+    },
+    {
+      "program": "SDNTK",
+      "count": 1347
+    },
+    {
+      "program": "NPWMD",
+      "count": 1204
+    },
+    {
+      "program": "IRAN-EO13902",
+      "count": 1149
+    },
+    {
+      "program": "ILLICIT-DRUGS-EO14059",
+      "count": 841
+    },
+    {
+      "program": "GLOMAG",
+      "count": 739
+    },
+    {
+      "program": "UKRAINE-EO13662",
+      "count": 732
+    },
+    {
+      "program": "IRAN",
+      "count": 678
+    },
+    {
+      "program": "IRAN-EO13846",
+      "count": 509
+    },
+    {
+      "program": "TCO",
+      "count": 475
+    },
+    {
+      "program": "IRGC",
+      "count": 289
+    },
+    {
+      "program": "CYBER2",
+      "count": 260
+    },
+    {
+      "program": "IRAN-HR",
+      "count": 222
+    },
+    {
+      "program": "UKRAINE-EO13661",
+      "count": 196
+    },
+    {
+      "program": "DPRK4",
+      "count": 196
+    },
+    {
+      "program": "BELARUS-EO14038",
+      "count": 183
+    },
+    {
+      "program": "VENEZUELA-EO13850",
+      "count": 176
+    },
+    {
+      "program": "PAARSSR-EO13894",
+      "count": 174
+    }
+  ],
+  "shardsCount": 27,
+  "totalShardBytes": 11027578,
+  "maxShardBytes": 1355546,
+  "walletsBytes": 179484,
+  "shards": {
+    "0": {
+      "records": 103,
+      "bytes": 35747
+    },
+    "a": {
+      "records": 4369,
+      "bytes": 1355546
+    },
+    "b": {
+      "records": 1309,
+      "bytes": 396285
+    },
+    "c": {
+      "records": 1472,
+      "bytes": 451649
+    },
+    "d": {
+      "records": 1021,
+      "bytes": 300782
+    },
+    "e": {
+      "records": 1060,
+      "bytes": 304222
+    },
+    "f": {
+      "records": 1007,
+      "bytes": 313432
+    },
+    "g": {
+      "records": 1394,
+      "bytes": 423050
+    },
+    "h": {
+      "records": 1126,
+      "bytes": 328828
+    },
+    "i": {
+      "records": 1116,
+      "bytes": 348403
+    },
+    "j": {
+      "records": 1557,
+      "bytes": 532848
+    },
+    "k": {
+      "records": 1694,
+      "bytes": 511080
+    },
+    "l": {
+      "records": 2349,
+      "bytes": 753358
+    },
+    "m": {
+      "records": 2661,
+      "bytes": 782814
+    },
+    "n": {
+      "records": 1208,
+      "bytes": 392066
+    },
+    "o": {
+      "records": 1492,
+      "bytes": 534958
+    },
+    "p": {
+      "records": 1407,
+      "bytes": 439060
+    },
+    "q": {
+      "records": 174,
+      "bytes": 53998
+    },
+    "r": {
+      "records": 1490,
+      "bytes": 454925
+    },
+    "s": {
+      "records": 3467,
+      "bytes": 1064346
+    },
+    "t": {
+      "records": 1281,
+      "bytes": 398733
+    },
+    "u": {
+      "records": 317,
+      "bytes": 105249
+    },
+    "v": {
+      "records": 936,
+      "bytes": 279239
+    },
+    "w": {
+      "records": 327,
+      "bytes": 99157
+    },
+    "x": {
+      "records": 77,
+      "bytes": 22020
+    },
+    "y": {
+      "records": 621,
+      "bytes": 171067
+    },
+    "z": {
+      "records": 568,
+      "bytes": 174716
+    }
+  }
+}

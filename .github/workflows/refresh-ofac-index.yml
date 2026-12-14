@@ -1,0 +1,50 @@
+name: Refresh US Treasury OFAC Sharded Index
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-ofac:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build official US Treasury OFAC SDN & Consolidated shards
+        run: node scripts/build_ofac_index.mjs --out data/ofac-index
+
+      - name: Sanity-check generated OFAC index
+        run: |
+          node -e "
+            const fs = require('fs');
+            const meta = JSON.parse(fs.readFileSync('data/ofac-index/meta.json', 'utf8'));
+            const wallets = JSON.parse(fs.readFileSync('data/ofac-index/wallets.json', 'utf8'));
+            if (meta.totalUniqueEntries < 15000) throw new Error('Unexpectedly low entry count: ' + meta.totalUniqueEntries);
+            if (wallets.count < 500) throw new Error('Unexpectedly low wallet count: ' + wallets.count);
+            console.log('Verified OFAC index:', meta.totalUniqueEntries, 'entries,', wallets.count, 'wallets, publishDate:', meta.treasuryPublishDate);
+          "
+
+      - name: Commit & push if Treasury data changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet --ignore-matching-lines='"generatedAt"' -- data/ofac-index; then
+            echo "No substantive OFAC Treasury changes detected; skipping commit."
+            exit 0
+          fi
+          git add data/ofac-index
+          PUBLISH_DATE=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/ofac-index/meta.json','utf8')).treasuryPublishDate || 'latest')")
+          ENTRIES=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/ofac-index/meta.json','utf8')).totalUniqueEntries)")
+          WALLETS=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/ofac-index/meta.json','utf8')).totalSanctionedWallets)")
+          git commit -m "chore(ofac): refresh US Treasury SDN/Consolidated shards (${PUBLISH_DATE}, ${ENTRIES} entries, ${WALLETS} wallets)"
+          git push
