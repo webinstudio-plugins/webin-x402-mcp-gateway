@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Webin Studio x402 Paid MCP & Intelligence API",
-    "version": "2.6.0",
+    "version": "2.7.0",
     "summary": "AI-agent native real-time DeFi, prediction markets, multi-chain onchain, batch web extraction, research, OSV CVE, IP/ASN, compliance & <1ms AI security guardrail APIs with 39 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 39 free previews, and 19 Grade-A MCP tools (x402 v2, eip155:8453).",
     "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 39 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 39 free live previews, full Coinbase Bazaar Draft 2020-12 discovery schemas, and 19 Grade-A MCP tools covering SSRF-safe parallel web batch extraction (1-5 URLs), Polymarket/Kalshi v2/Manifold prediction market odds, DefiLlama DeFi yields & TVL, Solana wallet/SPL RPC intel, Hacker News/arXiv/Wikipedia tech research meta-search, Google OSV.dev CVE lookup, IPv4/IPv6 ASN/bogon/cloud threat intel, .eth/.base.eth ENS & Basename resolution, Base/ETH/Arbitrum tx & receipt decoding, GitHub release cadence pulse, plus all 29 v2.5.0 onchain, market, verification, compliance & <1ms edge AI security guardrails.",
     "contact": {
