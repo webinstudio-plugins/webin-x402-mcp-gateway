@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Webin Studio x402 Paid MCP & Intelligence API",
-    "version": "2.8.0",
-    "summary": "AI-agent native real-time DeFi, prediction market arbitrage, multi-chain onchain, structured & batch web extraction, research, OSV CVE, IP/ASN, compliance & <2ms atomic AI security guardrail APIs with 41 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 41 free previews, and 19 Grade-A MCP tools (x402 v2, eip155:8453).",
-    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 41 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 41 free live previews, full Coinbase Bazaar Draft 2020-12 discovery schemas, and 19 Grade-A MCP tools covering atomic <2ms LLM Guardrail Batch middleware (Prompt Injection + Unicode Tag Decoder + 38+ Secrets/PII + URL SSRF + SQL Lint), schema-driven Structured Webpage JSON & Price Extraction, SSRF-safe parallel web batch extraction (1-5 URLs), Polymarket/Kalshi v2/Manifold prediction market arbitrage & odds, DefiLlama DeFi yields & TVL, Solana wallet/SPL RPC intel, Hacker News/arXiv/Wikipedia tech research meta-search, Google OSV.dev CVE lookup, IPv4/IPv6 ASN/bogon/cloud threat intel, .eth/.base.eth ENS & Basename resolution, Base/ETH/Arbitrum tx & receipt decoding, GitHub release cadence pulse, plus all 29 v2.5.0 onchain, market, verification, compliance & <1ms edge AI security guardrails. Also supports Polar.sh $19/mo Pro API Keys (X-Webin-Api-Key: WEBIN_API_...) and RapidAPI Hub (X-RapidAPI-Proxy-Secret).",
+    "version": "2.9.0",
+    "summary": "AI-agent native real-time DeFi, prediction market arbitrage, multi-chain onchain, structured & batch web extraction, research, OSV CVE, IP/ASN, compliance & <2ms atomic AI security guardrail APIs with 46 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 46 free previews, and 19 Grade-A MCP tools (x402 v2, eip155:8453).",
+    "description": "Operated by Webin Studio (웹인스튜디오, 145-65-00656). Provides 46 paid Base Mainnet USDC endpoints ($0.001-$0.04/call), 46 free live previews, full Coinbase Bazaar Draft 2020-12 discovery schemas, and 19 Grade-A MCP tools covering atomic <2ms LLM Guardrail Batch middleware (Prompt Injection + Unicode Tag Decoder + 38+ Secrets/PII + URL SSRF + SQL Lint), schema-driven Structured Webpage JSON & Price Extraction, SSRF-safe parallel web batch extraction (1-5 URLs), Polymarket/Kalshi v2/Manifold prediction market arbitrage & odds, DefiLlama DeFi yields & TVL, Solana wallet/SPL RPC intel, Hacker News/arXiv/Wikipedia tech research meta-search, Google OSV.dev CVE lookup, IPv4/IPv6 ASN/bogon/cloud threat intel, .eth/.base.eth ENS & Basename resolution, Base/ETH/Arbitrum tx & receipt decoding, GitHub release cadence pulse, plus all 29 v2.5.0 onchain, market, verification, compliance & <1ms edge AI security guardrails. Also supports Polar.sh $19/mo Pro API Keys (X-Webin-Api-Key: WEBIN_API_...) and RapidAPI Hub (X-RapidAPI-Proxy-Secret).",
     "contact": {
       "name": "Webin Studio Support",
       "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
@@ -14,7 +14,7 @@
       "name": "MIT",
       "url": "https://opensource.org/licenses/MIT"
     },
-    "x-guidance": "Base URL: https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev. Payment protocol: x402 v2 exact EIP-3009 USDC on Base Mainnet (eip155:8453, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xbcb931f98f736bda1896644d34be817cdde63887), or Polar $19/mo Pro API Key (X-Webin-Api-Key: WEBIN_API_...) or RapidAPI Hub (X-RapidAPI-Proxy-Secret). Prices range from $0.001 to $0.04 USDC/call; all 41 paid routes support BOTH GET (query params) and POST (JSON body) and emit valid Coinbase Bazaar Draft 2020-12 extensions on HTTP 402. Free discovery & samples (no payment or API key): GET /v1/preview/* (all 41 datasets), GET /.well-known/x402, GET /.well-known/x402.json, GET /llms.txt, and Streamable HTTP MCP at POST /mcp (19 read-only tools including free list_gateway_capabilities and webin_free_sample). Settlement strictly follows verify -> execute -> settle: HTTP 400 validation errors and upstream failures are never settled."
+    "x-guidance": "Base URL: https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev. Payment protocol: x402 v2 exact EIP-3009 USDC on Base Mainnet (eip155:8453, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913, payTo 0xbcb931f98f736bda1896644d34be817cdde63887), or Polar $19/mo Pro API Key (X-Webin-Api-Key: WEBIN_API_...) or RapidAPI Hub (X-RapidAPI-Proxy-Secret). Prices range from $0.001 to $0.04 USDC/call; all 46 paid routes support BOTH GET (query params) and POST (JSON body) and emit valid Coinbase Bazaar Draft 2020-12 extensions on HTTP 402. Free discovery & samples (no payment or API key): GET /v1/preview/* (all 46 datasets), GET /.well-known/x402, GET /.well-known/x402.json, GET /llms.txt, and Streamable HTTP MCP at POST /mcp (19 read-only tools including free list_gateway_capabilities and webin_free_sample). Settlement strictly follows verify -> execute -> settle: HTTP 400 validation errors and upstream failures are never settled."
   },
   "servers": [
     {
@@ -4718,13 +4718,35 @@
         }
       }
     },
+    "/.well-known/agent-card.json": {
+      "get": {
+        "tags": [
+          "Discovery"
+        ],
+        "operationId": "getAgentCardV03",
+        "summary": "A2A v0.3+ canonical Agent Card discovery manifest for Webin Studio x402 Gateway",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "A2A v0.3+ Agent Card JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/.well-known/agent.json": {
       "get": {
         "tags": [
           "Discovery"
         ],
         "operationId": "getAgentCard",
-        "summary": "A2A / Agent Card discovery manifest for Webin Studio x402 Gateway",
+        "summary": "A2A / Agent Card discovery manifest (legacy alias) for Webin Studio x402 Gateway",
         "security": [],
         "responses": {
           "200": {
@@ -4746,7 +4768,7 @@
           "Discovery"
         ],
         "operationId": "getLlmsTxt",
-        "summary": "LLM-readable plain-text gateway guide covering all 29 paid APIs and 29 free previews",
+        "summary": "LLM-readable plain-text gateway guide covering all 41 paid APIs, 41 free previews, credit-card storefronts, and live playgrounds",
         "security": [],
         "responses": {
           "200": {
@@ -8628,6 +8650,736 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "amount": "5000",
           "priceUsd": 0.005
+        }
+      }
+    },
+    "/v1/prediction-arb-live": {
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "get_prediction_arb_live",
+        "summary": "Zero-query live Polymarket vs Kalshi v2 & Manifold orderbook arbitrage scanner computing real VWAP fill prices for $100/",
+        "description": "Zero-query live Polymarket vs Kalshi v2 & Manifold orderbook arbitrage scanner computing real VWAP fill prices for $100/$1,000 clips, Kalshi curved taker fees (0.07 * P * (1 - P)), netExecutableEdgeBps & resolution risk flags.",
+        "parameters": [
+          {
+            "name": "clipUsd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "example": 1000
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "example": 10
+            }
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "post_prediction_arb_live",
+        "summary": "Zero-query live Polymarket vs Kalshi v2 & Manifold orderbook arbitrage scanner computing real VWAP fill prices for $100/",
+        "description": "Zero-query live Polymarket vs Kalshi v2 & Manifold orderbook arbitrage scanner computing real VWAP fill prices for $100/$1,000 clips, Kalshi curved taker fees (0.07 * P * (1 - P)), netExecutableEdgeBps & resolution risk flags.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "clipUsd": 1000,
+                  "limit": 10
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/preview/prediction-arb-live": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "preview_prediction_arb_live",
+        "summary": "Free capped live preview for /v1/prediction-arb-live (zero payment required)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 & Polar upgrade instructions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kr/quote": {
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "get_kr_stock_quote",
+        "summary": "Bilingual EN/KO South Korea KRX/KOSPI/KOSDAQ real-time stock quote & USD/KRW normalized valuation (accepts 6-digit ticke",
+        "description": "Bilingual EN/KO South Korea KRX/KOSPI/KOSDAQ real-time stock quote & USD/KRW normalized valuation (accepts 6-digit ticker, English name like \"Samsung\" / \"SK Hynix\", or Korean name) with numeric marketCapKrw, marketCapUsd, PER/PBR, foreign ownership & analyst target price.",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "Samsung"
+            }
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "post_kr_stock_quote",
+        "summary": "Bilingual EN/KO South Korea KRX/KOSPI/KOSDAQ real-time stock quote & USD/KRW normalized valuation (accepts 6-digit ticke",
+        "description": "Bilingual EN/KO South Korea KRX/KOSPI/KOSDAQ real-time stock quote & USD/KRW normalized valuation (accepts 6-digit ticker, English name like \"Samsung\" / \"SK Hynix\", or Korean name) with numeric marketCapKrw, marketCapUsd, PER/PBR, foreign ownership & analyst target price.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "query": "Samsung"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/preview/kr/quote": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "preview_kr_stock_quote",
+        "summary": "Free capped live preview for /v1/kr/quote (zero payment required)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 & Polar upgrade instructions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kr/investor-flow": {
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "get_kr_investor_flow",
+        "summary": "South Korea KRX daily Foreigner, Institutional & Retail Net Buy/Sell Flow (수급) + foreign ownership ratio, 5D/20D cumulat",
+        "description": "South Korea KRX daily Foreigner, Institutional & Retail Net Buy/Sell Flow (수급) + foreign ownership ratio, 5D/20D cumulative USD/KRW flow, foreign streak days & accumulation/distribution signal.",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "005930"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "example": 20
+            }
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "post_kr_investor_flow",
+        "summary": "South Korea KRX daily Foreigner, Institutional & Retail Net Buy/Sell Flow (수급) + foreign ownership ratio, 5D/20D cumulat",
+        "description": "South Korea KRX daily Foreigner, Institutional & Retail Net Buy/Sell Flow (수급) + foreign ownership ratio, 5D/20D cumulative USD/KRW flow, foreign streak days & accumulation/distribution signal.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "query": "005930",
+                  "days": 20
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/preview/kr/investor-flow": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "preview_kr_investor_flow",
+        "summary": "Free capped live preview for /v1/kr/investor-flow (zero payment required)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 & Polar upgrade instructions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kr/financials": {
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "get_kr_stock_financials",
+        "summary": "Bilingual English-keyed South Korea KRX annual and quarterly GAAP financials (Revenue, Operating Income, Net Income, ROE",
+        "description": "Bilingual English-keyed South Korea KRX annual and quarterly GAAP financials (Revenue, Operating Income, Net Income, ROE, Margins, Debt Ratio, EPS, BPS, Consensus Estimates) with live USD/KRW normalization.",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "SK Hynix"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "both"
+            }
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "post_kr_stock_financials",
+        "summary": "Bilingual English-keyed South Korea KRX annual and quarterly GAAP financials (Revenue, Operating Income, Net Income, ROE",
+        "description": "Bilingual English-keyed South Korea KRX annual and quarterly GAAP financials (Revenue, Operating Income, Net Income, ROE, Margins, Debt Ratio, EPS, BPS, Consensus Estimates) with live USD/KRW normalization.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "query": "SK Hynix",
+                  "period": "both"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/preview/kr/financials": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "preview_kr_stock_financials",
+        "summary": "Free capped live preview for /v1/kr/financials (zero payment required)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 & Polar upgrade instructions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kr/ohlcv": {
+      "get": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "get_kr_stock_ohlcv",
+        "summary": "Multi-day South Korea KRX/KOSPI/KOSDAQ daily OHLCV candlestick history (up to 120 trading days in <200ms) with USD close",
+        "description": "Multi-day South Korea KRX/KOSPI/KOSDAQ daily OHLCV candlestick history (up to 120 trading days in <200ms) with USD close conversion, period high/low, period return % & average daily volume.",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "005930"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "example": 60
+            }
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Paid Intelligence"
+        ],
+        "operationId": "post_kr_stock_ohlcv",
+        "summary": "Multi-day South Korea KRX/KOSPI/KOSDAQ daily OHLCV candlestick history (up to 120 trading days in <200ms) with USD close",
+        "description": "Multi-day South Korea KRX/KOSPI/KOSDAQ daily OHLCV candlestick history (up to 120 trading days in <200ms) with USD close conversion, period high/low, period return % & average daily volume.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "query": "005930",
+                  "days": 60
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Live structured JSON intelligence response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input parameters (no payment settled)"
+          },
+          "402": {
+            "description": "Payment Required — x402 v2 Base Mainnet USDC challenge with Coinbase Bazaar Draft 2020-12 schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/preview/kr/ohlcv": {
+      "get": {
+        "tags": [
+          "Free Live Previews"
+        ],
+        "operationId": "preview_kr_stock_ohlcv",
+        "summary": "Free capped live preview for /v1/kr/ohlcv (zero payment required)",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Free capped live preview payload with x402 & Polar upgrade instructions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
         }
       }
     }

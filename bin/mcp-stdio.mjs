@@ -1,29 +1,34 @@
 #!/usr/bin/env node
 /**
- * Webin Studio x402 Intelligence MCP Gateway (v2.8.0) ??Stdio-to-Streamable-HTTP Bridge
+ * Webin Studio x402 Intelligence MCP Gateway (v2.9.0) — Stdio-to-Streamable-HTTP Bridge
  * Zero dependencies (Node 20+). Proxies local MCP clients (Claude Desktop, Cursor,
  * VS Code, Glama Inspector) to Webin Studio's live Cloudflare Workers MCP server
- * (41 paid Base Mainnet USDC endpoints, 39 free previews, 19 Grade-A read-only MCP tools).
+ * (46 paid Base Mainnet USDC endpoints, 46 free previews, 19 Grade-A read-only MCP tools).
  */
 import readline from 'node:readline';
 
-const BRIDGE_VERSION = '2.8.0';
+const BRIDGE_VERSION = '2.9.0';
 const ENDPOINT = process.env.WEBIN_MCP_URL || 'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp';
 const PAYMENT_SIG = process.env.X402_PAYMENT_SIGNATURE || '';
 const BASE_NETWORK = 'eip155:8453';
 const BASE_USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 
 const V260_INSTRUCTIONS = [
-  'Webin Studio x402 Paid MCP Intelligence Gateway (v2.8.0) exposes 19 Grade-A read-only MCP tools (2 FREE + 17 paid) backing 41 paid Base Mainnet USDC (x402 v2, eip155:8453) REST APIs ($0.001-$0.04/call) and 39 free live previews.',
-  '1) FREE TOOLS (zero wallet or API key): Call `list_gateway_capabilities` for the full 39-API catalog, USDC prices, free preview URLs, and JSON schemas. Call `webin_free_sample` to preview any of the 39 datasets before paying.',
-  '2) DEFI, PREDICTION MARKETS, MULTI-CHAIN & WEB RESEARCH ($0.001-$0.005 REST / $0.005 MCP routers): `webin_defi_prediction_intel` (mode="prediction_odds" | "defi_yield" | "solana_wallet" | "ens_basename" | "evm_tx_decode" backing /v1/prediction-market-odds, /v1/defi-yield-tvl, /v1/solana-wallet-intel, /v1/ens-basename-resolve, /v1/evm-tx-receipt-decode) and `webin_research_osv_infra_intel` (mode="web_batch_extract" | "tech_research" | "osv_vuln" | "ip_asn_intel" | "github_releases" backing /v1/web-batch-extract, /v1/tech-research-search, /v1/osv-vuln-lookup, /v1/ip-asn-threat-intel, /v1/github-release-pulse).',
-  '3) REAL-TIME ONCHAIN, MARKET & VERIFICATION ($0.001-$0.005 REST / $0.005 MCP routers): `realtime_market_onchain_intel` (mode="token_risk" | "evm_gas" | "funding_pulse" | "crypto_news" | "fx_stablecoin" backing /v1/token-risk-verdict, /v1/evm-wallet-gas-intel, /v1/crypto-funding-pulse, /v1/crypto-news-digest, /v1/fx-stablecoin-rates) and `live_web_verify_and_lookup` (mode="email_verify" | "weather_alerts" | "domain_rdap" | "sec_ofac" backing /v1/email-verify, /v1/weather-alerts, /v1/domain-whois-rdap, /v1/sec-ofac-compliance).',
-  '4) EDGE GUARDS ($0.005-$0.01, <1ms zero-network CPU): `prompt_injection_unicode_firewall`, `pii_secret_redactor` (38+ secrets, Luhn cards, SSN/KR-RRN), `sql_and_jwt_security_guard` (mode="sql" | "jwt"), `url_phishing_ssrf_safety_check`, `llm_json_repair_and_validate`, and `mcp_and_regex_security_audit` (mode="mcp_config" | "regex_redos" | "dependencies").',
-  '5) LIVE WEB & B2B INTEL ($0.002-$0.04 Base USDC): `url_to_clean_markdown` ($0.002), `domain_dns_email_security_audit` ($0.005), `github_repo_due_diligence` ($0.01), `package_osv_risk_brief` ($0.01), `ai_model_mcp_security_intel` ($0.02), `saas_pricing_changelog_monitor` ($0.03), `kr_corporate_public_signals` ($0.04).',
-  '6) PAYMENT PROTOCOL: Calling any paid tool without payment returns HTTP 402 with Base64 `PAYMENT-REQUIRED` (Base Mainnet USDC + Coinbase Bazaar Draft 2020-12 schema). Sign EIP-3009 and retry with `PAYMENT-SIGNATURE` header or MCP `params._meta["x402/payment"]`. Settlement strictly follows verify -> execute -> settle so invalid inputs or failed upstreams are never charged.',
+  'Webin Studio x402 Paid MCP Intelligence Gateway (v2.9.0) exposes 19 Grade-A read-only MCP tools (2 FREE + 17 paid) backing 46 paid Base Mainnet USDC (x402 v2, eip155:8453) REST APIs ($0.001-$0.04/call) and 46 free live previews.',
+  '1) FREE TOOLS (zero wallet or API key): Call `list_gateway_capabilities` for the full 46-API catalog, USDC prices, free preview URLs, and JSON schemas. Call `webin_free_sample` to preview any of the 46 datasets before paying.',
+  '2) DEFI, PREDICTION ORDERBOOK ARB, KOREA KRX v2 & WEB RESEARCH ($0.001-$0.005 REST / $0.005 MCP routers): `webin_defi_prediction_intel` (backing /v1/prediction-arb-live, /v1/prediction-market-odds, /v1/defi-yield-tvl, /v1/solana-wallet-intel, /v1/ens-basename-resolve, /v1/evm-tx-receipt-decode) and `webin_research_osv_infra_intel` (backing /v1/structured-web-extract, /v1/web-batch-extract, /v1/tech-research-search, /v1/osv-vuln-lookup, /v1/ip-asn-threat-intel, /v1/github-release-pulse).',
+  '3) REAL-TIME ONCHAIN, 4-VENUE PERP FUNDING & VERIFICATION ($0.001-$0.005 REST / $0.005 MCP routers): `realtime_market_onchain_intel` (Honeypot.is+GoPlus+RugCheck /v1/token-risk-verdict, /v1/evm-wallet-gas-intel, 4-venue /v1/crypto-funding-pulse, /v1/crypto-news-digest, /v1/fx-stablecoin-rates) and `live_web_verify_and_lookup` (/v1/email-verify, /v1/weather-alerts, /v1/domain-whois-rdap, /v1/sec-ofac-compliance).',
+  '4) EDGE GUARDS ($0.005-$0.01, <1ms zero-network CPU): `prompt_injection_unicode_firewall`, `pii_secret_redactor`, `sql_and_jwt_security_guard`, `url_phishing_ssrf_safety_check`, `llm_json_repair_and_validate`, and `mcp_and_regex_security_audit` (incl. /v1/guardrail-batch).',
+  '5) LIVE WEB & KOREA KRX v2 INTEL ($0.002-$0.04 Base USDC): `url_to_clean_markdown` ($0.002), `domain_dns_email_security_audit` ($0.005), `github_repo_due_diligence` ($0.01), `package_osv_risk_brief` ($0.01), `ai_model_mcp_security_intel` ($0.02), `saas_pricing_changelog_monitor` ($0.03), `kr_corporate_public_signals` ($0.04) + /v1/kr/quote, /v1/kr/investor-flow, /v1/kr/financials, /v1/kr/ohlcv.',
+  '6) PAYMENT PROTOCOL: Calling any paid tool without payment returns HTTP 402 with Base64 `PAYMENT-REQUIRED` (Base Mainnet USDC + Coinbase Bazaar Draft 2020-12 schema). Also accepts Polar $19/mo Pro API Key (`X-Webin-Api-Key`) and RapidAPI Hub subscriptions.',
 ].join('\n');
 
 const DATASET_ENUM_V260 = [
+  'prediction-arb-live',
+  'kr-quote',
+  'kr-investor-flow',
+  'kr-financials',
+  'kr-ohlcv',
   'web-batch-extract',
   'prediction-market-odds',
   'defi-yield-tvl',

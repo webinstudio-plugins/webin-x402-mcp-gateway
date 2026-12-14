@@ -45,35 +45,43 @@ const V240_ROUTES = [
   '/v1/mcp-config-audit',
 ];
 
-test('package.json defines v2.8.0, start script, stdio bin entrypoint & zero runtime dependencies', () => {
+const V290_ROUTES = [
+  { route: '/v1/prediction-arb-live', price: '0.005000' },
+  { route: '/v1/kr/quote', price: '0.005000' },
+  { route: '/v1/kr/investor-flow', price: '0.005000' },
+  { route: '/v1/kr/financials', price: '0.005000' },
+  { route: '/v1/kr/ohlcv', price: '0.003000' },
+];
+
+test('package.json defines v2.9.0, start script, stdio bin entrypoint & zero runtime dependencies', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '2.8.0');
+  assert.equal(pkg.version, '2.9.0');
   assert.equal(pkg.scripts.start, 'node bin/mcp-stdio.mjs');
   assert.equal(pkg.bin['webin-x402-mcp-gateway'], 'bin/mcp-stdio.mjs');
   assert.equal(Object.keys(pkg.dependencies || {}).length, 0);
   assert.ok(fs.existsSync(path.join(root, 'bin/mcp-stdio.mjs')));
 });
 
-test('server.json, openapi.json & README.md advertise v2.8.0 with 41 paid endpoints, canonical x-payment-info, 41 previews & 19 Grade-A MCP tools', () => {
+test('server.json, openapi.json & README.md advertise v2.9.0 with 46 paid endpoints, canonical x-payment-info, 46 previews & 19 Grade-A MCP tools', () => {
   const serverJson = JSON.parse(fs.readFileSync(path.join(root, 'server.json'), 'utf8'));
   const openApi = JSON.parse(fs.readFileSync(path.join(root, 'openapi.json'), 'utf8'));
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 
-  assert.equal(serverJson.version, '2.8.0');
+  assert.equal(serverJson.version, '2.9.0');
   assert.ok(serverJson.name.includes('x402-intelligence-gateway'));
   assert.ok(serverJson.description.length <= 100);
 
-  assert.equal(openApi.info.version, '2.8.0');
+  assert.equal(openApi.info.version, '2.9.0');
   assert.ok(typeof openApi.info['x-guidance'] === 'string' && openApi.info['x-guidance'].length > 80);
   assert.ok(openApi.openapi.startsWith('3.'));
-  assert.equal(Object.keys(openApi.paths || {}).length, 92);
+  assert.equal(Object.keys(openApi.paths || {}).length, 103);
 
   // Verify existing sweet spots & canonical x-payment-info remain intact
   assert.equal(openApi.paths['/v1/url-to-markdown'].post['x-payment-info'].price.amount, '0.002000');
   assert.equal(openApi.paths['/v1/domain-security-audit'].post['x-payment-info'].price.amount, '0.005000');
   assert.deepEqual(openApi.paths['/.well-known/x402'].get.security, []);
 
-  for (const { route, price } of [...NEW_10_V260_ROUTES, ...V250_ROUTES]) {
+  for (const { route, price } of [...V290_ROUTES, ...NEW_10_V260_ROUTES, ...V250_ROUTES]) {
     for (const m of ['post', 'get']) {
       const op = openApi.paths[route]?.[m];
       assert.ok(op, `openapi.json missing ${m.toUpperCase()} ${route}`);
@@ -99,8 +107,8 @@ test('server.json, openapi.json & README.md advertise v2.8.0 with 41 paid endpoi
     4
   );
 
-  assert.ok(readme.includes('v2.8.0'));
-  for (const { route } of [...NEW_10_V260_ROUTES, ...V250_ROUTES]) {
+  assert.ok(readme.includes('v2.9.0'));
+  for (const { route } of [...V290_ROUTES, ...NEW_10_V260_ROUTES, ...V250_ROUTES]) {
     assert.ok(readme.includes(route), `README.md missing ${route}`);
   }
   assert.ok(
@@ -158,7 +166,7 @@ test('stdio bridge sends v2.8.0 User-Agent and proxies tools/call cleanly to WEB
     child.stdin.end();
     await new Promise((resolve) => child.on('close', resolve));
     const msg = JSON.parse(out.trim());
-    assert.equal(receivedUa, 'webin-x402-mcp-stdio/2.8.0');
+    assert.equal(receivedUa, 'webin-x402-mcp-stdio/2.9.0');
     assert.equal(receivedMethod, 'tools/call');
     assert.equal(msg.id, 99);
     assert.equal(msg.result.ok, true);
@@ -168,7 +176,7 @@ test('stdio bridge sends v2.8.0 User-Agent and proxies tools/call cleanly to WEB
   }
 });
 
-test('stdio bridge initializes with v2.8.0 instructions and lists all 19 Grade-A MCP tools (1-4 params, readOnlyHint, idempotentHint)', async () => {
+test('stdio bridge initializes with v2.9.0 instructions and lists all 19 Grade-A MCP tools (1-4 params, readOnlyHint, idempotentHint)', async () => {
   const child = spawn(process.execPath, [path.join(root, 'bin/mcp-stdio.mjs')], {
     stdio: ['pipe', 'pipe', 'pipe'],
   });
@@ -189,11 +197,11 @@ test('stdio bridge initializes with v2.8.0 instructions and lists all 19 Grade-A
   const listResp = lines.find((m) => m.id === 2);
 
   assert.ok(initResp?.result?.serverInfo?.name);
-  assert.equal(initResp?.result?.serverInfo?.version, '2.8.0');
+  assert.equal(initResp?.result?.serverInfo?.version, '2.9.0');
   assert.ok(typeof initResp?.result?.instructions === 'string' && initResp.result.instructions.length > 100);
 
   const tools = listResp?.result?.tools || [];
-  assert.equal(tools.length, 19, 'Expected 19 Grade-A MCP tools (17 existing + 2 new v2.8.0 routed tools)');
+  assert.equal(tools.length, 19, 'Expected 19 Grade-A MCP tools');
 
   const names = tools.map((t) => t.name);
   for (const name of names) {
@@ -219,5 +227,5 @@ test('stdio bridge initializes with v2.8.0 instructions and lists all 19 Grade-A
   }
 
   const sampleTool = tools.find((t) => t.name === 'webin_free_sample');
-  assert.equal(sampleTool.inputSchema.properties.dataset.enum.length, 41);
+  assert.equal(sampleTool.inputSchema.properties.dataset.enum.length, 46);
 });

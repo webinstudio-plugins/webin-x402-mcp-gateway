@@ -1,12 +1,23 @@
-# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.8.0`)
+# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.9.0`)
 
 [![webinstudio-plugins/webin-x402-mcp-gateway MCP server](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway/badges/score.svg)](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway)
 
-Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive 41-Card Developer Playground on `GET /`** (with category filter tabs: `All (41)`, `Onchain & Market (12)`, `Web & Data Enrichment (11)`, `AI Security & Guardrails (10)`, `Dev & Compliance (8)`; JSON preserved for API/agent clients and `/?format=json`), **41 free live previews**, **41 paid Base Mainnet USDC endpoints (`x402 v2`, `eip155:8453`, `$0.001–$0.04`/call, plus `$19/mo` Polar Pro API Keys & RapidAPI Hub auth)**, full **Coinbase Bazaar Draft 2020-12 discovery compliance** (`extensions.bazaar.{info, schema}`, `/.well-known/x402`, `openapi.json` `x-payment-info`), and **19 Grade-A MCP tools** (2 free discovery/preview tools: `list_gateway_capabilities` and `webin_free_sample`, plus 17 paid tools and concise `initialize.instructions`).
+Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive 46-Card Developer Playground on `GET /`** (`46` paid Base Mainnet USDC endpoints + `46` free live previews — plus our standalone **Flagship SEC EDGAR Form 4 / 13F / GAAP Financials API** at [`webinstudio-sec-edgar-api.thenthenthen.workers.dev`](https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/)), full **Coinbase Bazaar Draft 2020-12 discovery compliance** (`extensions.bazaar.{info, schema}`, `/.well-known/x402`, `openapi.json` `x-payment-info`, **Zero.xyz 54 live endpoints**), and **19 Grade-A MCP tools** (`list_gateway_capabilities`, `webin_free_sample`, plus 17 paid tools).
+
+### What's New in `v2.9.0`
+- **`/v1/prediction-arb-live`** — Live Polymarket × Kalshi v2 orderbook-backed arbitrage scanner with Kalshi curved taker fees (`0.07 × P × (1 − P)`) and `$100` / `$1,000` clip VWAP net-edge bps.
+- **4-Venue 235-Perp Carry (`/v1/crypto-funding-pulse`)** — Live cross-venue funding spreads across **Hyperliquid, OKX, dYdX & Bybit**.
+- **Korea KRX v2 Suite (`/v1/kr/quote`, `/v1/kr/investor-flow`, `/v1/kr/financials`, `/v1/kr/ohlcv`)** — Bilingual EN/KO live quotes, 20D/60D Foreign & Institutional net flow (`수급`), annual/quarterly GAAP financials & daily OHLCV candlesticks across 2,700+ KOSPI/KOSDAQ equities.
+- **Hardened `/v1/token-risk-verdict`** (Honeypot.is + GoPlus + RugCheck), fixed `/v1/structured-web-extract` & `/v1/saas-pricing` (`100%` 13/13 live buyer-query verified!).
+- **3 Zero-Dependency Open-Source Quant Starter Bots** (Python 3.9+ stdlib-only · zero signup):
+  - [`sec-13f-insider-tracker`](https://github.com/webinstudio-plugins/sec-13f-insider-tracker) (`sec_tracker.py`)
+  - [`krx-foreign-flow-screener`](https://github.com/webinstudio-plugins/krx-foreign-flow-screener) (`krx_screener.py`)
+  - [`polymarket-kalshi-orderbook-arb`](https://github.com/webinstudio-plugins/polymarket-kalshi-orderbook-arb) (`arb_scanner.py`)
 
 - **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (19 Grade-A MCP tools — test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
 - **Glama Remote Connector:** [glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway](https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway)
 - **Live Production Gateway & Playground:** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev`
+- **Flagship Standalone SEC EDGAR API:** `https://webinstudio-sec-edgar-api.thenthenthen.workers.dev`
 - **MCP Endpoint (Streamable HTTP):** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp`
 - **Local Stdio Bridge:** `node bin/mcp-stdio.mjs` (zero dependencies, Node 20+; Docker image included)
 - **Product Catalog / Docs:** `https://webinstudio-plugins.github.io/webin-studio-products/`
@@ -14,27 +25,35 @@ Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable
 - **Facilitator:** PayAI (`https://facilitator.payai.network`, `verify -> execute -> settle`, real on-chain Base Mainnet USDC settlements verified!)
 - **Base Mainnet USDC `payTo`:** `0xbcb931f98f736bda1896644d34be817cdde63887`
 
-## Subscribe via Credit Card (RapidAPI Hub 5 Verticals · Polar `$19/mo` · MCPize `$9-$79/mo`) or Base USDC (`x402`)
+## Subscribe via Credit Card (RapidAPI Hub 6 Storefronts · Zyla 15 Listings · Polar `$19/mo` All-Access · MCPize) or Base USDC (`x402`)
 
-Choose your preferred billing rail — **standard credit card** on RapidAPI Hub / Polar / MCPize, or **zero-signup pay-per-call `x402` Base Mainnet USDC** — backed by the same `$0/mo` zero-cold-start Cloudflare Workers edge gateway (`v2.8.0`, `41` paid APIs · `41` free previews):
+Choose your preferred billing rail — **standard credit card** on RapidAPI Hub / Zyla / Polar / MCPize / API.market, or **zero-signup pay-per-call `x402` Base Mainnet USDC** (`v2.9.0`, `46` Gateway APIs + `6` SEC EDGAR APIs = `52` paid APIs · `52` free previews):
 
 | Rail / Live Storefront | Pricing Plans | Live Playgrounds & Endpoints | Link |
 | :--- | :---: | :--- | :--- |
-| **RapidAPI Hub #1: Prediction Market Arbitrage & Perp Funding** | `$0 / $19 / $79 / $199` | Polymarket × Kalshi × Manifold arb + Hyperliquid/OKX funding · [Live Arb Radar](https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/prediction-market-arbitrage-perp-funding) |
-| **RapidAPI Hub #2: Korea KRX KOSCOM & Asia Financial Intel** | `$0 / $29 / $99 / $249` | Bilingual EN/KO 2,700+ KOSPI/KOSDAQ financials & disclosures + FX/stablecoins + SEC/OFAC | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/korea-krx-koscom-asia-financial-intel) |
+| **★ RapidAPI Hub #6 (Flagship): SEC EDGAR Insider Trading, 13F & GAAP** | `$0 / $29 / $79 / $199` | Standalone SEC EDGAR Form 4 XML, 30-manager 13F QoQ diffs, XBRL GAAP & 4,400+ company screener · [CLI Bot](https://github.com/webinstudio-plugins/sec-13f-insider-tracker) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials) |
+| **RapidAPI Hub #1: Prediction Market Arbitrage & Perp Funding** | `$0 / $19 / $79 / $199` | `/v1/prediction-arb-live` orderbook VWAP net-edge + 4-venue 235-perp funding · [Live Radar](https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html) · [CLI Bot](https://github.com/webinstudio-plugins/polymarket-kalshi-orderbook-arb) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/prediction-market-arbitrage-perp-funding) |
+| **RapidAPI Hub #2: Korea KRX KOSCOM & Asia Financial Intel** | `$0 / $29 / $99 / $249` | `/v1/kr/investor-flow` (20D/60D Foreign & Inst 수급), `/v1/kr/quote`, `/v1/kr/financials`, `/v1/kr/ohlcv` · [CLI Bot](https://github.com/webinstudio-plugins/krx-foreign-flow-screener) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/korea-krx-koscom-asia-financial-intel) |
 | **RapidAPI Hub #3: AI Agent Security & Prompt Firewall** | `$0 / $15 / $49 / $149` | `<2ms` prompt injection, `U+E0000` Unicode tag decoder, 38+ secret/PII DLP, SSRF, SQL, JWT, MCP & ReDoS · [Live Firewall Playground](https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/ai-agent-security-prompt-firewall) |
-| **RapidAPI Hub #4: DeFi Token Risk & Multi-Chain RPC Intel** | `$0 / $19 / $59 / $149` | DexScreener + GoPlus honeypot verdicts, DefiLlama yields, Base/ETH/Arb/Solana RPC, ENS/Basenames & tx decode | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/defi-token-risk-multi-chain-rpc-intel) |
+| **RapidAPI Hub #4: DeFi Token Risk & Multi-Chain RPC Intel** | `$0 / $19 / $59 / $149` | Honeypot.is + GoPlus + RugCheck verdicts, DefiLlama yields, Base/ETH/Arb/Solana RPC, ENS/Basenames & tx decode | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/defi-token-risk-multi-chain-rpc-intel) |
 | **RapidAPI Hub #5: Agent Web Extractor, Email & Domain Intel** | `$0 / $9 / $29 / $79` | Schema-driven webpage JSON/prices/tables, batch Markdown, email MX/SPF/DMARC, RDAP WHOIS, IP/ASN & OSV CVE | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/agent-web-extractor-email-domain-intel) |
-| **Polar.sh Direct All-41 Pro API Key (Card)** | **`$19/mo`** flat | Unlimited access to **all 41 APIs** via `X-Webin-Api-Key: WEBIN_API_...` | [**Get $19/mo Pro Key →**](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K) |
+| **Polar.sh Direct All-Access Pro API Key (Card)** | **`$19/mo`** flat | Unlimited access to **BOTH gateways (all 46 Gateway + 6 SEC EDGAR APIs = 52 paid APIs)** via `X-Webin-Api-Key` | [**Get $19/mo Pro Key →**](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K) |
 | **MCPize Managed MCP Storefront (`v2.8.0`, 21 Tools)** | **`$0 / $9 / $29 / $79/mo`** | 1-click Claude Desktop / Cursor / Windsurf install (Stripe Card + Base USDC) | [**Install on MCPize →**](https://mcpize.com/mcp/webin-intelligence-security-suite) |
-| **API.market Seller Store (REST + Native MCP)** | Free & Pro tiers | All 5 verticals syndicated for REST + Native MCP clients (`IN_REVIEW`) | [**View API.market Store →**](https://api.market/store/webinstudio) |
-| **x402 v2 Direct Pay-Per-Call (Base Mainnet USDC)** | **`$0.001–$0.04` / call** | Autonomous zero-account `HTTP 402` (`eip155:8453`) · [41-API Playground](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/) | `POST /v1/*` or `POST /mcp` |
+| **Zyla API Hub (`15` Public Listings) & API.market (`webinstudio`)** | Free & Pro tiers | Syndicated REST + Native MCP across 15 Zyla listings + API.market seller store | [**View API.market Store →**](https://api.market/store/webinstudio) |
+| **x402 v2 Direct Pay-Per-Call (Base Mainnet USDC · Zero.xyz `54` Live)** | **`$0.001–$0.04` / call** | Autonomous zero-account `HTTP 402` (`eip155:8453`) · [46-API Playground](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/) | `POST /v1/*` or `POST /mcp` |
 
 **Zero-Signup Interactive Browser Playgrounds:** [Live Polymarket × Kalshi Arb Radar (`arbitrage.html`)](https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html) · [Live `<2ms` LLM Guardrail Firewall (`guardrail.html`)](https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html) · [100% Local AI Config & Secret Scanner (`scanner.html`)](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html)
 
-## Try Any of the 41 Live Previews for Free (No Wallet or API Key Required)
+## Try Any of the 46 Live Previews for Free (No Wallet or API Key Required)
 
 ```bash
+# NEW in v2.9.0 — Orderbook VWAP Arb & Korea KRX v2 (5 routes)
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-arb-live
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/quote
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/investor-flow
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/financials
+curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/ohlcv
+
 # Onchain & Market (12 routes — $0.001-$0.04 USDC)
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-market-odds
 curl https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/defi-yield-tvl
@@ -98,10 +117,15 @@ Or connect via any MCP client (Claude Desktop, Cursor, Windsurf) and call the fr
 }
 ```
 
-## All 41 Paid x402 Endpoints & 19 Grade-A MCP Tools (USDC on Base)
+## All 46 Paid x402 Endpoints & 19 Grade-A MCP Tools (USDC on Base)
 
 | Paid REST Route (`GET` & `POST`) | MCP Tool | Price (USDC) | Atomic Units | Description |
 | :--- | :--- | :---: | :---: | :--- |
+| `/v1/prediction-arb-live` | `webin_defi_prediction_intel` (`mode:"prediction_arb_live"`) | `$0.005` | `5000` | **New v2.9.0:** Live Polymarket × Kalshi v2 orderbook-backed arbitrage with Kalshi curved taker fees (`0.07×P×(1-P)`) & `$100/$1,000` clip VWAP net-edge bps |
+| `/v1/kr/investor-flow` | `kr_corporate_public_signals` | `$0.005` | `5000` | **New v2.9.0:** Bilingual EN/KO Korea KRX daily Foreign, Institutional & Retail net flow (`수급`), 5D/20D cumulative flows, streaks & double-buy/sell signals |
+| `/v1/kr/quote` | `kr_corporate_public_signals` | `$0.005` | `5000` | **New v2.9.0:** Live KOSPI/KOSDAQ KRW + USD quote, PER/PBR/EPS/BPS/dividend yield, foreign ownership % & analyst consensus target across 2,700+ equities |
+| `/v1/kr/financials` | `kr_corporate_public_signals` | `$0.005` | `5000` | **New v2.9.0:** Bilingual Annual & Quarterly Korean GAAP financials (revenue, operating profit, net income, margins, ROE, debt ratio, EPS/BPS/DPS) |
+| `/v1/kr/ohlcv` | `kr_corporate_public_signals` | `$0.003` | `3000` | **New v2.9.0:** Multi-day daily OHLCV candlesticks (up to 120 trading days) with live USD/KRW conversion & period stats |
 | `/v1/structured-web-extract` | `webin_research_osv_infra_intel` (`mode:"structured_web_extract"`) | `$0.005` | `5000` | SSRF-guarded structured webpage JSON extractor: OpenGraph, JSON-LD, prices with currency/billing periods, typed HTML tables, headings, contacts & custom `fields[]` / `css:` selectors |
 | `/v1/guardrail-batch` | `mcp_and_regex_security_audit` (`mode:"guardrail_batch"`) | `$0.01` | `10000` | `<2ms` atomic zero-network LLM Guardrail Middleware: Prompt Injection + Unicode Tag Decoder + PII/38+ Secret Redactor + inline/explicit URL SSRF + optional SQL Lint (`ALLOW`/`REDACT`/`BLOCK`) |
 | `/v1/ens-basename-resolve` | `webin_defi_prediction_intel` (`mode:"ens_basename"`) | `$0.001` | `1000` | Forward & reverse resolution for `.eth` ENS names, `.base.eth` Basenames & `0x` addresses (incl. Base L2ReverseRegistrar) |

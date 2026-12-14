@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "kr.co.webinstudio/x402-intelligence-gateway",
+  "name": "io.github.webinstudio-plugins/x402-intelligence-gateway",
   "title": "Webin Studio x402 Intelligence MCP Gateway",
-  "description": "41 Base USDC x402 DeFi, prediction, Solana, structured web, LLM guardrails, OSV & security APIs.",
-  "version": "2.8.0",
+  "description": "46 Base USDC x402 prediction arb, Korea KRX v2, 5-venue funding, Solana, web & LLM security APIs.",
+  "version": "2.9.0",
   "websiteUrl": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "remotes": [
     {
