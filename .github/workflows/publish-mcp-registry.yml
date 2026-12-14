@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       manifest:
-        description: "Manifest file to validate & publish (registry-server.json, registry-sec-edgar.json, registry-fda-clinical.json, or all)"
+        description: "Manifest file to validate & publish (registry-server.json, registry-sec-edgar.json, registry-fda-clinical.json, registry-kyb-sanctions.json, or all)"
         required: false
         default: "registry-server.json"
         type: choice
@@ -12,6 +12,7 @@ on:
           - registry-server.json
           - registry-sec-edgar.json
           - registry-fda-clinical.json
+          - registry-kyb-sanctions.json
           - all
 
 permissions:
@@ -37,7 +38,7 @@ jobs:
           TARGET_MANIFEST: ${{ inputs.manifest || 'registry-server.json' }}
         run: |
           if [ "$TARGET_MANIFEST" = "all" ]; then
-            for f in registry-server.json registry-sec-edgar.json registry-fda-clinical.json; do
+            for f in registry-server.json registry-sec-edgar.json registry-fda-clinical.json registry-kyb-sanctions.json; do
               echo "=== Validating $f ==="
               ./mcp-publisher validate "$f"
             done
@@ -52,7 +53,7 @@ jobs:
         run: |
           ./mcp-publisher login github-oidc
           if [ "$TARGET_MANIFEST" = "all" ]; then
-            for f in registry-server.json registry-sec-edgar.json registry-fda-clinical.json; do
+            for f in registry-server.json registry-sec-edgar.json registry-fda-clinical.json registry-kyb-sanctions.json; do
               echo "=== Publishing $f ==="
               ./mcp-publisher publish "$f"
             done
