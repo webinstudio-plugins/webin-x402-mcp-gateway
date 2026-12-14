@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.webinstudio-plugins/oss-supplychain-mcp",
+  "title": "Webin Studio OSS Supply Chain, OpenSSF Scorecard & Google deps.dev MCP",
+  "description": "OSS supply chain, OpenSSF Scorecard, Google deps.dev tree & SPDX license MCP ($19/mo or x402).",
+  "repository": {
+    "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/mcp",
+      "headers": [
+        {
+          "name": "X-Webin-Api-Key",
+          "description": "Direct, Instant Free Trial (POST /v1/trial-key), or Polar.sh $19/mo All-Access Pro API Key unlocking all 6 OSS Supply Chain, OpenSSF Scorecard, Google deps.dev & SPDX License tools plus all 88 other Webin Studio edge APIs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "description": "Optional Base64 x402 v2 EIP-3009 Base Mainnet USDC authorization ($0.008-$0.02/call) from HTTP 402 PAYMENT-REQUIRED.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
