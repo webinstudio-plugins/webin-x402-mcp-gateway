@@ -2,6 +2,17 @@ name: Publish to Official MCP Registry
 
 on:
   workflow_dispatch:
+    inputs:
+      manifest:
+        description: "Manifest file to validate & publish (registry-server.json, registry-sec-edgar.json, registry-fda-clinical.json, or all)"
+        required: false
+        default: "registry-server.json"
+        type: choice
+        options:
+          - registry-server.json
+          - registry-sec-edgar.json
+          - registry-fda-clinical.json
+          - all
 
 permissions:
   id-token: write
@@ -21,10 +32,31 @@ jobs:
           chmod +x mcp-publisher
           ./mcp-publisher --version
 
-      - name: Validate registry-server.json
-        run: ./mcp-publisher validate registry-server.json
+      - name: Validate manifest(s)
+        env:
+          TARGET_MANIFEST: ${{ inputs.manifest || 'registry-server.json' }}
+        run: |
+          if [ "$TARGET_MANIFEST" = "all" ]; then
+            for f in registry-server.json registry-sec-edgar.json registry-fda-clinical.json; do
+              echo "=== Validating $f ==="
+              ./mcp-publisher validate "$f"
+            done
+          else
+            echo "=== Validating $TARGET_MANIFEST ==="
+            ./mcp-publisher validate "$TARGET_MANIFEST"
+          fi
 
       - name: Authenticate via GitHub Actions OIDC and Publish
+        env:
+          TARGET_MANIFEST: ${{ inputs.manifest || 'registry-server.json' }}
         run: |
           ./mcp-publisher login github-oidc
-          ./mcp-publisher publish registry-server.json
+          if [ "$TARGET_MANIFEST" = "all" ]; then
+            for f in registry-server.json registry-sec-edgar.json registry-fda-clinical.json; do
+              echo "=== Publishing $f ==="
+              ./mcp-publisher publish "$f"
+            done
+          else
+            echo "=== Publishing $TARGET_MANIFEST ==="
+            ./mcp-publisher publish "$TARGET_MANIFEST"
+          fi
