@@ -1,0 +1,27 @@
+# Smithery.ai configuration: https://smithery.ai/docs/config#smitheryyaml
+build:
+  dockerfile: "Dockerfile"
+  dockerBuildPath: "."
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      webinMcpUrl:
+        type: string
+        default: "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp"
+        description: "Webin Studio Streamable HTTP MCP gateway endpoint URL (optional; defaults to production Cloudflare Workers edge)."
+      x402PaymentSignature:
+        type: string
+        description: "Optional Base64 x402 v2 EIP-3009 Base Mainnet USDC payment signature for paid tools. Omit for free list_gateway_capabilities and webin_free_sample tools."
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["/app/bin/mcp-stdio.mjs"],
+      env: {
+        ...(config.webinMcpUrl ? { WEBIN_MCP_URL: config.webinMcpUrl } : {}),
+        ...(config.x402PaymentSignature ? { X402_PAYMENT_SIGNATURE: config.x402PaymentSignature } : {})
+      }
+    })
+  exampleConfig:
+    webinMcpUrl: "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp"
