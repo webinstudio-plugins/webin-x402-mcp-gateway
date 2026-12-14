@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.webinstudio-plugins/macro-liquidity-mcp",
+  "title": "Webin Studio US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Macro MCP",
+  "description": "US Fed Liquidity (TGA/RRP/SOFR), Treasury Debt, ECB FX & Global Macro MCP ($19/mo or Base USDC).",
+  "repository": {
+    "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/mcp",
+      "headers": [
+        {
+          "name": "X-Webin-Api-Key",
+          "description": "Direct or Polar.sh $19/mo All-Access Pro API Key unlocking all 6 US Fed Liquidity, Treasury Debt, ECB FX & Global Macro tools plus all 76 other Webin Studio edge APIs.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "PAYMENT-SIGNATURE",
+          "description": "Optional Base64 x402 v2 EIP-3009 Base Mainnet USDC authorization ($0.008-$0.02/call) from HTTP 402 PAYMENT-REQUIRED.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
