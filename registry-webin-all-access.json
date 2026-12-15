@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.webinstudio-plugins/webin-all-access-mcp",
-  "title": "Webin Studio All-Access 112 Commercial APIs MCP (SEC, KYB, CVE, ASM, FDA, GeoRisk)",
-  "description": "One uvx MCP bridge to 112 paid APIs across 12 gateways with auto 25-call free trial.",
+  "title": "Webin Studio All-Access 118 Commercial APIs MCP (SEC, KYB, CVE, ASM, FDA, Status)",
+  "description": "One uvx MCP bridge to 118 paid APIs across 13 gateways with auto 25-call free trial.",
   "repository": {
     "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits",
     "source": "github"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "webin-mcp",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -21,7 +21,7 @@
       "environmentVariables": [
         {
           "name": "WEBIN_API_KEY",
-          "description": "Optional Polar.sh $19/mo All-Access Pro Key (10,000 calls/mo across all 12 gateways & 112 APIs). Leave empty to auto-provision a free 25-call WEBIN_TRIAL key on first run.",
+          "description": "Optional Polar.sh $19/mo All-Access Pro Key (10,000 calls/mo across all 13 gateways & 118 APIs). Leave empty to auto-provision a free 25-call WEBIN_TRIAL key on first run.",
           "isRequired": false,
           "isSecret": true
         }
