@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T07:14:59.721Z",
-  "treasuryPublishDate": "2026-12-09",
+  "generatedAt": "2026-12-16T01:47:27.467Z",
+  "treasuryPublishDate": "2026-12-14",
   "sources": [
     "US Treasury OFAC Specially Designated Nationals (SDN) List",
     "US Treasury OFAC Consolidated Sanctions List (Non-SDN)"
   ],
-  "totalUniqueEntries": 20028,
-  "sdnPrimaryCount": 19635,
+  "totalUniqueEntries": 20036,
+  "sdnPrimaryCount": 19643,
   "consolidatedPrimaryCount": 486,
   "totalAliasesIndexed": 21342,
-  "totalAddressesIndexed": 22636,
+  "totalAddressesIndexed": 22645,
   "totalSanctionedWallets": 1063,
   "entitiesWithWallets": 114,
   "walletsByCurrency": {
@@ -32,8 +32,8 @@
     "BNB": 1
   },
   "typeCounts": {
-    "entity": 10424,
-    "individual": 7698,
+    "entity": 10430,
+    "individual": 7700,
     "vessel": 1564,
     "aircraft": 342
   },
@@ -120,7 +120,7 @@
     }
   ],
   "shardsCount": 27,
-  "totalShardBytes": 11027578,
+  "totalShardBytes": 11031758,
   "maxShardBytes": 1355546,
   "walletsBytes": 179484,
   "shards": {
@@ -133,16 +133,16 @@
       "bytes": 1355546
     },
     "b": {
-      "records": 1309,
-      "bytes": 396285
+      "records": 1311,
+      "bytes": 396943
     },
     "c": {
       "records": 1472,
       "bytes": 451649
     },
     "d": {
-      "records": 1021,
-      "bytes": 300782
+      "records": 1022,
+      "bytes": 301050
     },
     "e": {
       "records": 1060,
@@ -169,12 +169,12 @@
       "bytes": 532848
     },
     "k": {
-      "records": 1694,
-      "bytes": 511080
+      "records": 1695,
+      "bytes": 511393
     },
     "l": {
-      "records": 2349,
-      "bytes": 753358
+      "records": 2355,
+      "bytes": 755089
     },
     "m": {
       "records": 2661,
@@ -189,8 +189,8 @@
       "bytes": 534958
     },
     "p": {
-      "records": 1407,
-      "bytes": 439060
+      "records": 1408,
+      "bytes": 439373
     },
     "q": {
       "records": 174,
@@ -201,8 +201,8 @@
       "bytes": 454925
     },
     "s": {
-      "records": 3467,
-      "bytes": 1064346
+      "records": 3469,
+      "bytes": 1064965
     },
     "t": {
       "records": 1281,
@@ -229,8 +229,8 @@
       "bytes": 171067
     },
     "z": {
-      "records": 568,
-      "bytes": 174716
+      "records": 569,
+      "bytes": 174994
     }
   }
 }
