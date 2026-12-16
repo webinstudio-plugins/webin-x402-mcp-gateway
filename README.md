@@ -1,15 +1,23 @@
-# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.9.0`)
+# Webin Studio x402 Paid MCP Intelligence Gateway (`v2.9.0` · 122-API Ecosystem)
 
 [![webinstudio-plugins/webin-x402-mcp-gateway MCP server](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway/badges/score.svg)](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway)
 
-Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive 46-Card Developer Playground on `GET /`** (`46` paid Base Mainnet USDC endpoints + `46` free live previews — plus our standalone **Flagship SEC EDGAR Form 4 / 13F / GAAP Financials API** at [`webinstudio-sec-edgar-api.thenthenthen.workers.dev`](https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/)), full **Coinbase Bazaar Draft 2020-12 discovery compliance** (`extensions.bazaar.{info, schema}`, `/.well-known/x402`, `openapi.json` `x-payment-info`, **Zero.xyz 54 live endpoints**), and **19 Grade-A MCP tools** (`list_gateway_capabilities`, `webin_free_sample`, plus 17 paid tools).
+Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable HTTP & Stdio) & REST API Gateway** with an **Interactive 46-Card Developer Playground on `GET /`** (`46` paid Base Mainnet USDC endpoints + `46` free live previews — anchoring our **13-gateway, 122-API edge suite**, including standalone **#6 SEC EDGAR `v1.1.0`** at [`webinstudio-sec-edgar-api.thenthenthen.workers.dev`](https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/) and **#15 Web ASM & SecurityHeaders Drop-In `v1.1.0`** at [`webinstudio-web-asm-techstack-api.thenthenthen.workers.dev`](https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/)), full **Coinbase Bazaar Draft 2020-12 discovery compliance** (`extensions.bazaar.{info, schema}`, `/.well-known/x402`, `openapi.json` `x-payment-info`, registered on **x402scan & Zero.xyz**), **19 Grade-A MCP tools** on the core gateway, **28 MCP tools** on **MCPize (`v2.10.0`)**, and **20 tools** via **`uvx webin-mcp` (`v1.3.2` on PyPI)**.
 
-### What's New in `v2.9.0`
+### What's New (`v2.9.0` Core + `v1.1.0` SEC/SecurityHeaders Flagships + `webin-mcp v1.3.2`)
+- **SEC EDGAR `v1.1.0` Flagship Routes (`webinstudio-sec-edgar-api`):**
+  - `GET /v1/sec/13f-qoq-diff` — CUSIP-deduplicated Form 13F-HR QoQ institutional portfolio diff (D1-cached) for Berkshire (`0001067983`), 30 built-in hedge funds, or any 10-digit CIK.
+  - `GET /v1/sec/form4-insider-buys-feed` (+ public Atom 1.0 XML `/v1/sec/form4-insider-buys.xml`) — Zero-noise C-suite & Director open-market Form 4 buys (Code `P` >= `$250k`, D1-cached).
+- **Web ASM & SecurityHeaders.com Drop-In `v1.1.0` (`webinstudio-web-asm-techstack-api`):**
+  - `GET /v1/security-headers-compat` — April 2026 SecurityHeaders.com sunset drop-in replacement (6 canonical headers + info-leak checks + copy-paste Nginx, Cloudflare Workers, Vercel & Next.js fixes).
+  - `POST / GET /v1/security-headers-batch` — 20-URL CI/CD batch HTTP security headers audit with configurable `minGrade` gate (`ciPassed`).
+- **Unified PyPI Bridge (`uvx webin-mcp` `v1.3.2`, 20 tools) & MCPize (`v2.10.0`, 28 tools):** Role-scoped `--suite devsecops` (`8` tools), `--suite fintech` (`8` tools), and `--suite all` (`20` tools) covering all **122 paid APIs across 13 edge gateways**.
 - **`/v1/prediction-arb-live`** — Live Polymarket × Kalshi v2 orderbook-backed arbitrage scanner with Kalshi curved taker fees (`0.07 × P × (1 − P)`) and `$100` / `$1,000` clip VWAP net-edge bps.
 - **4-Venue 235-Perp Carry (`/v1/crypto-funding-pulse`)** — Live cross-venue funding spreads across **Hyperliquid, OKX, dYdX & Bybit**.
 - **Korea KRX v2 Suite (`/v1/kr/quote`, `/v1/kr/investor-flow`, `/v1/kr/financials`, `/v1/kr/ohlcv`)** — Bilingual EN/KO live quotes, 20D/60D Foreign & Institutional net flow (`수급`), annual/quarterly GAAP financials & daily OHLCV candlesticks across 2,700+ KOSPI/KOSDAQ equities.
 - **Hardened `/v1/token-risk-verdict`** (Honeypot.is + GoPlus + RugCheck), fixed `/v1/structured-web-extract` & `/v1/saas-pricing` (`100%` 13/13 live buyer-query verified!).
-- **3 Zero-Dependency Open-Source Quant Starter Bots** (Python 3.9+ stdlib-only · zero signup):
+- **14 Zero-Dependency Open-Source Starter Bots** (Python 3.9+ stdlib-only · zero signup):
+  - [`webin-mcp-starter-kits`](https://github.com/webinstudio-plugins/webin-mcp-starter-kits) (incl. `webin-mcp` PyPI `v1.3.2` + 11 vertical bots)
   - [`sec-13f-insider-tracker`](https://github.com/webinstudio-plugins/sec-13f-insider-tracker) (`sec_tracker.py`)
   - [`krx-foreign-flow-screener`](https://github.com/webinstudio-plugins/krx-foreign-flow-screener) (`krx_screener.py`)
   - [`polymarket-kalshi-orderbook-arb`](https://github.com/webinstudio-plugins/polymarket-kalshi-orderbook-arb) (`arb_scanner.py`)
@@ -17,7 +25,9 @@ Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable
 - **Glama MCP Server Directory:** [glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway](https://glama.ai/mcp/servers/webinstudio-plugins/webin-x402-mcp-gateway) (19 Grade-A MCP tools — test online with [Glama MCP Inspector](https://glama.ai/mcp/inspector))
 - **Glama Remote Connector:** [glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway](https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway)
 - **Live Production Gateway & Playground:** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev`
-- **Flagship Standalone SEC EDGAR API:** `https://webinstudio-sec-edgar-api.thenthenthen.workers.dev`
+- **Flagship Standalone SEC EDGAR API (`v1.1.0`):** `https://webinstudio-sec-edgar-api.thenthenthen.workers.dev`
+- **Flagship Standalone Web ASM & SecurityHeaders API (`v1.1.0`):** `https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev`
+- **Unified PyPI MCP Bridge (`v1.3.2`):** `uvx webin-mcp` (`io.github.webinstudio-plugins/webin-all-access-mcp@1.3.2`)
 - **MCP Endpoint (Streamable HTTP):** `https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp`
 - **Local Stdio Bridge:** `node bin/mcp-stdio.mjs` (zero dependencies, Node 20+; Docker image included)
 - **Product Catalog / Docs:** `https://webinstudio-plugins.github.io/webin-studio-products/`
@@ -25,22 +35,23 @@ Cloudflare Workers + Node.js compatible **Model Context Protocol (MCP Streamable
 - **Facilitator:** PayAI (`https://facilitator.payai.network`, `verify -> execute -> settle`, real on-chain Base Mainnet USDC settlements verified!)
 - **Base Mainnet USDC `payTo`:** `0xbcb931f98f736bda1896644d34be817cdde63887`
 
-## Subscribe via Credit Card (RapidAPI Hub 6 Storefronts · Zyla 15 Listings · Polar `$19/mo` All-Access · MCPize) or Base USDC (`x402`)
+## Subscribe via Credit Card (RapidAPI Hub 15+ Storefronts · Zyla · Polar `$19/mo` All-Access · MCPize `v2.10.0`) or Base USDC (`x402`)
 
-Choose your preferred billing rail — **standard credit card** on RapidAPI Hub / Zyla / Polar / MCPize / API.market, or **zero-signup pay-per-call `x402` Base Mainnet USDC** (`v2.9.0`, `46` Gateway APIs + `6` SEC EDGAR APIs = `52` paid APIs · `52` free previews):
+Choose your preferred billing rail — **standard credit card** on RapidAPI Hub / Zyla / Polar / MCPize / API.market, or **zero-signup pay-per-call `x402` Base Mainnet USDC** (`13` Edge Gateways · **`122` paid APIs** · `122` free previews):
 
 | Rail / Live Storefront | Pricing Plans | Live Playgrounds & Endpoints | Link |
 | :--- | :---: | :--- | :--- |
-| **★ RapidAPI Hub #6 (Flagship): SEC EDGAR Insider Trading, 13F & GAAP** | `$0 / $29 / $79 / $199` | Standalone SEC EDGAR Form 4 XML, 30-manager 13F QoQ diffs, XBRL GAAP & 4,400+ company screener · [CLI Bot](https://github.com/webinstudio-plugins/sec-13f-insider-tracker) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials) |
+| **★ RapidAPI Hub #6 (Flagship): SEC EDGAR Insider Trading, 13F QoQ Diff & GAAP (`v1.1.0`)** | `$0 / $29 / $79 / $199` | Standalone SEC EDGAR Form 4 XML + C-suite `$250k+` Code P feed, 30-manager/any-CIK 13F QoQ diffs, XBRL GAAP & 4,400+ screener · [CLI Bot](https://github.com/webinstudio-plugins/sec-13f-insider-tracker) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials) |
+| **★ RapidAPI Hub #15 (Flagship): Website Tech Stack & SecurityHeaders Drop-In (`v1.1.0`)** | `$0 / $29 / $79 / $199` | SecurityHeaders.com drop-in (`/v1/security-headers-compat`), 20-URL CI/CD batch gate (`/v1/security-headers-batch`), 101-tech fingerprinter, CT subdomains & AI crawler policy | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudio-plugins/api/website-tech-stack-security-headers-ct-subdomains-api) |
 | **RapidAPI Hub #1: Prediction Market Arbitrage & Perp Funding** | `$0 / $19 / $79 / $199` | `/v1/prediction-arb-live` orderbook VWAP net-edge + 4-venue 235-perp funding · [Live Radar](https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html) · [CLI Bot](https://github.com/webinstudio-plugins/polymarket-kalshi-orderbook-arb) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/prediction-market-arbitrage-perp-funding) |
 | **RapidAPI Hub #2: Korea KRX KOSCOM & Asia Financial Intel** | `$0 / $29 / $99 / $249` | `/v1/kr/investor-flow` (20D/60D Foreign & Inst 수급), `/v1/kr/quote`, `/v1/kr/financials`, `/v1/kr/ohlcv` · [CLI Bot](https://github.com/webinstudio-plugins/krx-foreign-flow-screener) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/korea-krx-koscom-asia-financial-intel) |
 | **RapidAPI Hub #3: AI Agent Security & Prompt Firewall** | `$0 / $15 / $49 / $149` | `<2ms` prompt injection, `U+E0000` Unicode tag decoder, 38+ secret/PII DLP, SSRF, SQL, JWT, MCP & ReDoS · [Live Firewall Playground](https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html) | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/ai-agent-security-prompt-firewall) |
 | **RapidAPI Hub #4: DeFi Token Risk & Multi-Chain RPC Intel** | `$0 / $19 / $59 / $149` | Honeypot.is + GoPlus + RugCheck verdicts, DefiLlama yields, Base/ETH/Arb/Solana RPC, ENS/Basenames & tx decode | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/defi-token-risk-multi-chain-rpc-intel) |
 | **RapidAPI Hub #5: Agent Web Extractor, Email & Domain Intel** | `$0 / $9 / $29 / $79` | Schema-driven webpage JSON/prices/tables, batch Markdown, email MX/SPF/DMARC, RDAP WHOIS, IP/ASN & OSV CVE | [**Subscribe on RapidAPI →**](https://rapidapi.com/webinstudioplugins/api/agent-web-extractor-email-domain-intel) |
-| **Polar.sh Direct All-Access Pro API Key (Card)** | **`$19/mo`** flat | Unlimited access to **BOTH gateways (all 46 Gateway + 6 SEC EDGAR APIs = 52 paid APIs)** via `X-Webin-Api-Key` | [**Get $19/mo Pro Key →**](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K) |
-| **MCPize Managed MCP Storefront (`v2.8.0`, 21 Tools)** | **`$0 / $9 / $29 / $79/mo`** | 1-click Claude Desktop / Cursor / Windsurf install (Stripe Card + Base USDC) | [**Install on MCPize →**](https://mcpize.com/mcp/webin-intelligence-security-suite) |
-| **Zyla API Hub (`15` Public Listings) & API.market (`webinstudio`)** | Free & Pro tiers | Syndicated REST + Native MCP across 15 Zyla listings + API.market seller store | [**View API.market Store →**](https://api.market/store/webinstudio) |
-| **x402 v2 Direct Pay-Per-Call (Base Mainnet USDC · Zero.xyz `54` Live)** | **`$0.001–$0.04` / call** | Autonomous zero-account `HTTP 402` (`eip155:8453`) · [46-API Playground](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/) | `POST /v1/*` or `POST /mcp` |
+| **Polar.sh Direct All-Access Pro API Key (Card)** | **`$19/mo`** flat | 10,000 calls/mo across **ALL 13 gateways (122 paid APIs)** + `uvx webin-mcp` (`v1.3.2`, 20 tools) via `X-Webin-Api-Key` | [**Get $19/mo Pro Key →**](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K) |
+| **MCPize Managed MCP Storefront (`v2.10.0`, 28 Tools)** | **`$0 / $9 / $29 / $79/mo`** | 1-click Claude Desktop / Cursor / Windsurf install (Stripe Card + Base USDC), incl. SEC 13F QoQ Diff, Form 4 Buys & SecurityHeaders Compat/Batch | [**Install on MCPize →**](https://mcpize.com/mcp/webin-intelligence-security-suite) |
+| **Zyla API Hub & API.market (`webinstudio`)** | Free & Pro tiers | Syndicated REST + Native MCP across Zyla listings + API.market seller store | [**View API.market Store →**](https://api.market/store/webinstudio) |
+| **x402 v2 Direct Pay-Per-Call (Base Mainnet USDC · x402scan & Zero.xyz Live)** | **`$0.001–$0.04` / call** | Autonomous zero-account `HTTP 402` (`eip155:8453`) · [46-API Playground](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/) | `POST /v1/*` or `POST /mcp` |
 
 **Zero-Signup Interactive Browser Playgrounds:** [Live Polymarket × Kalshi Arb Radar (`arbitrage.html`)](https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html) · [Live `<2ms` LLM Guardrail Firewall (`guardrail.html`)](https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html) · [100% Local AI Config & Secret Scanner (`scanner.html`)](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html)
 
