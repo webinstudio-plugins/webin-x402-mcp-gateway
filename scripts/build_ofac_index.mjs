@@ -169,7 +169,7 @@ function collectShardKeys(entry, compactAliases) {
 
   addNameShards(entry.name, true);
   for (const alias of compactAliases) {
-    addNameShards(alias, false);
+    addNameShards(alias, true);
   }
 
   if (shards.size === 0) shards.add('0');
@@ -177,6 +177,39 @@ function collectShardKeys(entry, compactAliases) {
 }
 
 const DCA_REGEX = /Digital Currency Address\s*-\s*([A-Za-z0-9]+)\s+([A-Za-z0-9:_\-]{16,128})/gi;
+
+// Official US Treasury OFAC SDN/Consolidated remarks embed aliases as:
+//   a.k.a. 'HIDDEN COBRA'; a.k.a. 'OFFICE 91'; f.k.a. 'ANA I'; n.k.a. 'NEW NAME'.
+// Uses lookahead before closing quote so internal apostrophes (e.g. AL-QA'IDA) are preserved intact!
+const REMARKS_AKA_QUOTED_RE =
+  /(?:^|[;.,\s])(?:a\.k\.a\.|f\.k\.a\.|n\.k\.a\.)\s+(?:'([^;\r\n]+?)'(?=\s*(?:[;.,)]|$))|"([^;\r\n]+?)"(?=\s*(?:[;.,)]|$)))/gi;
+const REMARKS_AKA_UNQUOTED_RE =
+  /(?:^|[;\s])(?:a\.k\.a\.|f\.k\.a\.|n\.k\.a\.)\s+(?!['"])([^;\r\n.]{2,120})/gi;
+
+export function extractRemarksAliases(remarks) {
+  if (!remarks) return [];
+  const text = String(remarks);
+  const found = [];
+  const seen = new Set();
+  const pushAlias = (raw) => {
+    const cleaned = String(raw || '')
+      .replace(/^['"\s]+|['"\s.;,]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleaned || cleaned.length < 2 || cleaned.length > 140) return;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    found.push(cleaned);
+  };
+  for (const m of text.matchAll(REMARKS_AKA_QUOTED_RE)) {
+    pushAlias(m[1] ?? m[2]);
+  }
+  for (const m of text.matchAll(REMARKS_AKA_UNQUOTED_RE)) {
+    pushAlias(m[1]);
+  }
+  return found;
+}
 
 function extractWallets(remarks) {
   const out = [];
@@ -225,7 +258,7 @@ function selectCompactAliases(aliasesSet, primaryName) {
   }
   // Prefer shorter, cleaner canonical aliases first (e.g. "SBERBANK" before 90-char transliterations)
   unique.sort((x, y) => x.length - y.length || x.localeCompare(y));
-  return unique.slice(0, 8);
+  return unique.slice(0, 16);
 }
 
 async function downloadText(name, url) {
@@ -348,7 +381,18 @@ async function main() {
   const consCount = upsertPrimary(parseCsv(fetched.consPrim), 'CONS');
   applyComments(parseCsv(fetched.sdnComments));
   applyComments(parseCsv(fetched.consComments));
-  const altCount = applyAliases(parseCsv(fetched.alt)) + applyAliases(parseCsv(fetched.consAlt));
+  const csvAltCount = applyAliases(parseCsv(fetched.alt)) + applyAliases(parseCsv(fetched.consAlt));
+  let remarksAltCount = 0;
+  for (const entry of entityMap.values()) {
+    const rAliases = extractRemarksAliases(entry.remarks);
+    for (const a of rAliases) {
+      if (a.toLowerCase() !== entry.name.toLowerCase() && !entry.aliases.has(a)) {
+        entry.aliases.add(a);
+        remarksAltCount++;
+      }
+    }
+  }
+  const altCount = csvAltCount + remarksAltCount;
   const addCount = applyAddresses(parseCsv(fetched.add)) + applyAddresses(parseCsv(fetched.consAdd));
 
   // Build shards a..z + 0 and wallets index

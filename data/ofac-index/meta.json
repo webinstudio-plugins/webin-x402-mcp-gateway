@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T01:47:27.467Z",
+  "generatedAt": "2026-12-16T08:01:24.883Z",
   "treasuryPublishDate": "2026-12-14",
   "sources": [
     "US Treasury OFAC Specially Designated Nationals (SDN) List",
@@ -9,7 +9,7 @@
   "totalUniqueEntries": 20036,
   "sdnPrimaryCount": 19643,
   "consolidatedPrimaryCount": 486,
-  "totalAliasesIndexed": 21342,
+  "totalAliasesIndexed": 25850,
   "totalAddressesIndexed": 22645,
   "totalSanctionedWallets": 1063,
   "entitiesWithWallets": 114,
@@ -120,117 +120,117 @@
     }
   ],
   "shardsCount": 27,
-  "totalShardBytes": 11031758,
-  "maxShardBytes": 1355546,
+  "totalShardBytes": 12368637,
+  "maxShardBytes": 1498071,
   "walletsBytes": 179484,
   "shards": {
     "0": {
-      "records": 103,
-      "bytes": 35747
+      "records": 116,
+      "bytes": 41930
     },
     "a": {
-      "records": 4369,
-      "bytes": 1355546
+      "records": 4666,
+      "bytes": 1498071
     },
     "b": {
-      "records": 1311,
-      "bytes": 396943
+      "records": 1402,
+      "bytes": 435083
     },
     "c": {
-      "records": 1472,
-      "bytes": 451649
+      "records": 1657,
+      "bytes": 526447
     },
     "d": {
-      "records": 1022,
-      "bytes": 301050
+      "records": 1147,
+      "bytes": 349522
     },
     "e": {
-      "records": 1060,
-      "bytes": 304222
+      "records": 1260,
+      "bytes": 375455
     },
     "f": {
-      "records": 1007,
-      "bytes": 313432
+      "records": 1063,
+      "bytes": 343281
     },
     "g": {
-      "records": 1394,
-      "bytes": 423050
+      "records": 1508,
+      "bytes": 468389
     },
     "h": {
-      "records": 1126,
-      "bytes": 328828
+      "records": 1269,
+      "bytes": 389448
     },
     "i": {
-      "records": 1116,
-      "bytes": 348403
+      "records": 1226,
+      "bytes": 399500
     },
     "j": {
-      "records": 1557,
-      "bytes": 532848
+      "records": 1677,
+      "bytes": 590339
     },
     "k": {
-      "records": 1695,
-      "bytes": 511393
+      "records": 1789,
+      "bytes": 553990
     },
     "l": {
-      "records": 2355,
-      "bytes": 755089
+      "records": 2520,
+      "bytes": 831118
     },
     "m": {
-      "records": 2661,
-      "bytes": 782814
+      "records": 2897,
+      "bytes": 887062
     },
     "n": {
-      "records": 1208,
-      "bytes": 392066
+      "records": 1312,
+      "bytes": 439777
     },
     "o": {
-      "records": 1492,
-      "bytes": 534958
+      "records": 1606,
+      "bytes": 584527
     },
     "p": {
-      "records": 1408,
-      "bytes": 439373
+      "records": 1512,
+      "bytes": 483786
     },
     "q": {
-      "records": 174,
-      "bytes": 53998
+      "records": 202,
+      "bytes": 65610
     },
     "r": {
-      "records": 1490,
-      "bytes": 454925
+      "records": 1584,
+      "bytes": 498946
     },
     "s": {
-      "records": 3469,
-      "bytes": 1064965
+      "records": 3705,
+      "bytes": 1174759
     },
     "t": {
-      "records": 1281,
-      "bytes": 398733
+      "records": 1427,
+      "bytes": 460583
     },
     "u": {
-      "records": 317,
-      "bytes": 105249
+      "records": 398,
+      "bytes": 135866
     },
     "v": {
-      "records": 936,
-      "bytes": 279239
+      "records": 982,
+      "bytes": 299777
     },
     "w": {
-      "records": 327,
-      "bytes": 99157
+      "records": 366,
+      "bytes": 117652
     },
     "x": {
-      "records": 77,
-      "bytes": 22020
+      "records": 89,
+      "bytes": 26463
     },
     "y": {
-      "records": 621,
-      "bytes": 171067
+      "records": 702,
+      "bytes": 202188
     },
     "z": {
-      "records": 569,
-      "bytes": 174994
+      "records": 599,
+      "bytes": 189068
     }
   }
 }
