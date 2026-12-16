@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.webinstudio-plugins/sec-edgar-mcp",
-  "title": "Webin Studio SEC EDGAR Form 4, 13F & GAAP MCP",
-  "description": "US SEC EDGAR Form 4 insider buys, 30+ hedge fund 13F QoQ diffs & XBRL GAAP MCP ($19/mo or USDC).",
+  "title": "Webin Studio SEC EDGAR Form 4, 13F QoQ Diff & GAAP MCP",
+  "description": "US SEC EDGAR Form 4 C-suite buys, D1-cached 13F QoQ diffs & XBRL GAAP MCP ($19/mo or x402 USDC).",
   "repository": {
     "url": "https://github.com/webinstudio-plugins/sec-13f-insider-tracker",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/",
   "remotes": [
     {
@@ -16,13 +16,13 @@
       "headers": [
         {
           "name": "X-Webin-Api-Key",
-          "description": "Direct or Polar.sh $19/mo All-Access Pro API Key unlocking all 6 SEC EDGAR tools plus all 52 other Webin Studio edge APIs.",
+          "description": "Direct, Free Trial (POST /v1/trial-key), or Polar.sh $19/mo All-Access Pro API Key unlocking all 8 SEC EDGAR tools (including D1-cached 13F QoQ diff and Form 4 C-suite buys feed) plus all 114 other Webin Studio edge APIs (122 total).",
           "isRequired": false,
           "isSecret": true
         },
         {
           "name": "PAYMENT-SIGNATURE",
-          "description": "Optional Base64 x402 v2 EIP-3009 Base Mainnet USDC authorization ($0.01-$0.02/call) from HTTP 402 PAYMENT-REQUIRED.",
+          "description": "Optional Base64 x402 v2 EIP-3009 Base Mainnet USDC authorization ($0.005-$0.025/call) from HTTP 402 PAYMENT-REQUIRED.",
           "isRequired": false,
           "isSecret": true
         }
