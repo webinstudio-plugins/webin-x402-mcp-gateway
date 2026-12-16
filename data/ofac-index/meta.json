@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T08:01:24.883Z",
-  "treasuryPublishDate": "2026-12-14",
+  "generatedAt": "2026-12-16T16:32:46.161Z",
+  "treasuryPublishDate": "2026-12-15",
   "sources": [
     "US Treasury OFAC Specially Designated Nationals (SDN) List",
     "US Treasury OFAC Consolidated Sanctions List (Non-SDN)"
   ],
-  "totalUniqueEntries": 20036,
-  "sdnPrimaryCount": 19643,
+  "totalUniqueEntries": 20011,
+  "sdnPrimaryCount": 19618,
   "consolidatedPrimaryCount": 486,
-  "totalAliasesIndexed": 25850,
-  "totalAddressesIndexed": 22645,
+  "totalAliasesIndexed": 25848,
+  "totalAddressesIndexed": 22614,
   "totalSanctionedWallets": 1063,
   "entitiesWithWallets": 114,
   "walletsByCurrency": {
@@ -32,10 +32,10 @@
     "BNB": 1
   },
   "typeCounts": {
-    "entity": 10430,
-    "individual": 7700,
+    "entity": 10394,
+    "individual": 7710,
     "vessel": 1564,
-    "aircraft": 342
+    "aircraft": 343
   },
   "topPrograms": [
     {
@@ -52,7 +52,7 @@
     },
     {
       "program": "SDNTK",
-      "count": 1347
+      "count": 1299
     },
     {
       "program": "NPWMD",
@@ -64,7 +64,7 @@
     },
     {
       "program": "ILLICIT-DRUGS-EO14059",
-      "count": 841
+      "count": 865
     },
     {
       "program": "GLOMAG",
@@ -120,8 +120,8 @@
     }
   ],
   "shardsCount": 27,
-  "totalShardBytes": 12368637,
-  "maxShardBytes": 1498071,
+  "totalShardBytes": 12364879,
+  "maxShardBytes": 1497562,
   "walletsBytes": 179484,
   "shards": {
     "0": {
@@ -129,100 +129,100 @@
       "bytes": 41930
     },
     "a": {
-      "records": 4666,
-      "bytes": 1498071
+      "records": 4662,
+      "bytes": 1497562
     },
     "b": {
-      "records": 1402,
-      "bytes": 435083
+      "records": 1406,
+      "bytes": 436448
     },
     "c": {
-      "records": 1657,
-      "bytes": 526447
+      "records": 1659,
+      "bytes": 527115
     },
     "d": {
-      "records": 1147,
-      "bytes": 349522
+      "records": 1150,
+      "bytes": 350363
     },
     "e": {
-      "records": 1260,
-      "bytes": 375455
+      "records": 1262,
+      "bytes": 375912
     },
     "f": {
       "records": 1063,
-      "bytes": 343281
+      "bytes": 343385
     },
     "g": {
-      "records": 1508,
-      "bytes": 468389
+      "records": 1502,
+      "bytes": 467152
     },
     "h": {
-      "records": 1269,
-      "bytes": 389448
+      "records": 1268,
+      "bytes": 389399
     },
     "i": {
-      "records": 1226,
-      "bytes": 399500
+      "records": 1216,
+      "bytes": 398179
     },
     "j": {
       "records": 1677,
-      "bytes": 590339
+      "bytes": 590307
     },
     "k": {
-      "records": 1789,
-      "bytes": 553990
+      "records": 1790,
+      "bytes": 554215
     },
     "l": {
-      "records": 2520,
-      "bytes": 831118
+      "records": 2516,
+      "bytes": 830369
     },
     "m": {
-      "records": 2897,
-      "bytes": 887062
+      "records": 2894,
+      "bytes": 886656
     },
     "n": {
-      "records": 1312,
-      "bytes": 439777
+      "records": 1309,
+      "bytes": 439246
     },
     "o": {
-      "records": 1606,
-      "bytes": 584527
+      "records": 1607,
+      "bytes": 584787
     },
     "p": {
-      "records": 1512,
-      "bytes": 483786
+      "records": 1511,
+      "bytes": 484076
     },
     "q": {
       "records": 202,
       "bytes": 65610
     },
     "r": {
-      "records": 1584,
-      "bytes": 498946
+      "records": 1586,
+      "bytes": 499491
     },
     "s": {
-      "records": 3705,
-      "bytes": 1174759
+      "records": 3687,
+      "bytes": 1172344
     },
     "t": {
-      "records": 1427,
-      "bytes": 460583
+      "records": 1428,
+      "bytes": 461072
     },
     "u": {
       "records": 398,
       "bytes": 135866
     },
     "v": {
-      "records": 982,
-      "bytes": 299777
+      "records": 980,
+      "bytes": 299515
     },
     "w": {
-      "records": 366,
-      "bytes": 117652
+      "records": 358,
+      "bytes": 116278
     },
     "x": {
-      "records": 89,
-      "bytes": 26463
+      "records": 88,
+      "bytes": 26346
     },
     "y": {
       "records": 702,
