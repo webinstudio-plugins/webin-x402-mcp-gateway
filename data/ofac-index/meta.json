@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T16:32:46.161Z",
-  "treasuryPublishDate": "2026-12-15",
+  "generatedAt": "2026-12-18T11:50:41.553Z",
+  "treasuryPublishDate": "2026-12-17",
   "sources": [
     "US Treasury OFAC Specially Designated Nationals (SDN) List",
     "US Treasury OFAC Consolidated Sanctions List (Non-SDN)"
   ],
-  "totalUniqueEntries": 20011,
-  "sdnPrimaryCount": 19618,
+  "totalUniqueEntries": 20010,
+  "sdnPrimaryCount": 19617,
   "consolidatedPrimaryCount": 486,
   "totalAliasesIndexed": 25848,
-  "totalAddressesIndexed": 22614,
+  "totalAddressesIndexed": 22613,
   "totalSanctionedWallets": 1063,
   "entitiesWithWallets": 114,
   "walletsByCurrency": {
@@ -33,7 +33,7 @@
   },
   "typeCounts": {
     "entity": 10394,
-    "individual": 7710,
+    "individual": 7709,
     "vessel": 1564,
     "aircraft": 343
   },
@@ -120,7 +120,7 @@
     }
   ],
   "shardsCount": 27,
-  "totalShardBytes": 12364879,
+  "totalShardBytes": 12364421,
   "maxShardBytes": 1497562,
   "walletsBytes": 179484,
   "shards": {
@@ -137,12 +137,12 @@
       "bytes": 436448
     },
     "c": {
-      "records": 1659,
-      "bytes": 527115
+      "records": 1658,
+      "bytes": 526886
     },
     "d": {
-      "records": 1150,
-      "bytes": 350363
+      "records": 1149,
+      "bytes": 350134
     },
     "e": {
       "records": 1262,
